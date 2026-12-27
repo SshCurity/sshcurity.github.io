@@ -31,7 +31,7 @@ flowchart LR
 |---|---|---|---|
 | **패키지 포맷** | APK (ZIP 기반, `classes*.dex`, `AndroidManifest.xml`) | IPA (ZIP 기반, `Payload/*.app/`, Mach-O, `Info.plist`) | Android는 **Split APK 누락 주의**, iOS는 **FairPlay DRM 암호화(`cryptid`) 확인 필수** |
 | **바이너리 추출** | `adb shell pm path <pkg>` → `adb pull` | 탈옥 기기에서 `frida-ios-dump` 등 메모리 덤프 (또는 비암호화 배포본) | 제3자 사이트(APKPure 등) 파일은 리패키징 위험이 있으므로 `apksigner verify --print-certs` 대조 |
-| **정적 분석 도구** | `jadx` (Java 디컴파일), `apktool` (리소스·smali 재조립) | `otool`, `nm`, `class-dump`, `Ghidra` / `Hopper` | 난독화(R8/ProGuard) 및 Swift 심볼 스트리핑 여부에 따라 동적 분석 병행 |
+| **정적 분석 도구** | `jadx` (Java 디컴파일), `apktool` / [`APKToolGUI`](https://github.com/AndnixSH/APKToolGUI) (리소스·smali 재조립 및 Windows GUI 래퍼), 네이티브(`.so`) 분석용 `Ghidra` / `IDA Home·Pro` | `otool`, `nm`, `class-dump`, `Ghidra` / `Hopper` / `IDA Home·Pro` | 난독화(R8/ProGuard)·Swift 심볼 스트리핑 여부에 따라 동적 분석 병행. **`IDA Free`는 x86/x64 전용이라 모바일 ARM64 바이너리를 지원하지 않으므로** 무료 환경은 `Ghidra`(또는 `Cutter`/`Rizin`), 유료 환경은 `IDA Home·Pro`나 `Hopper` 사용 |
 | **동적 계측 도구** | `Frida` (`frida-server` 또는 `frida-gadget` 삽입) | `Frida` (`frida-server` 또는 `frida-gadget` 재서명) | 기기 무결성 판정(**Play Integrity** / **App Attest**) 및 루팅·탈옥 탐지 우회 선행 필요 |
 
 ---
@@ -88,7 +88,8 @@ flowchart LR
 | 구분 | 도구 / 환경 | 핵심 역할 | 한계 및 주의사항 |
 |---|---|---|---|
 | **정적 분석** | **jadx** | APK의 DEX 바이트코드를 Java에 가까운 소스 코드로 역컴파일하여 로직·하드코딩 값·취약 API 탐색 | ProGuard/R8 및 상용 난독화 적용 시 가독성이 떨어지며, 복원 코드가 원본과 100% 동일하지 않을 수 있음 |
-| **정적 분석 / 패치** | **apktool** | APK를 리소스(매니페스트, XML)와 **smali**(DEX 중간 표현)로 분해 후 재조립(리패키징) | `android:debuggable="true"` 추가나 핀닝 smali 패치 후 **반드시 재서명(`apksigner`)**해야 설치 가능 |
+| **정적 분석 / 패치** | **apktool** / [**APKToolGUI**](https://github.com/AndnixSH/APKToolGUI) | `apktool`로 APK를 리소스(매니페스트, XML)와 **smali**(DEX 중간 표현)로 분해·재조립. Windows 환경에서는 `apktool`·`baksmali`·`zipalign`·`signapk`를 한 화면에서 다루는 GUI 래퍼 `APKToolGUI` 활용 가능 | `android:debuggable="true"` 추가나 핀닝 smali 패치 후 **반드시 재서명(`apksigner`)**해야 설치 가능 |
+| **네이티브 정적 분석** | **Ghidra** / **IDA Home·Pro** / **Hopper** | Android 네이티브(`.so`) 라이브러리와 iOS Mach-O(ARM64) 바이너리의 디스어셈블·디컴파일 분석 | **`IDA Free`는 x86/x64 전용이라 모바일 ARM64 바이너리 분석을 지원하지 않음**. 무료 환경은 `Ghidra`(또는 `Cutter`/`Rizin`), 유료 환경은 `IDA Home·Pro`나 `Hopper` 사용 |
 | **동적 계측** | **Frida** | 실행 중인 프로세스에 JS 엔진을 주입해 Java/ObjC/Swift/Native 함수를 실시간 후킹 | 루팅/탈옥 기기에서는 `frida-server` 구동, 비루팅/비탈옥 기기에서는 APK/IPA에 `frida-gadget` 삽입 후 재패키징 |
 | **구동 환경** | **에뮬레이터 vs 실기기** | 에뮬레이터는 스냅샷 복원과 비용 면에서 유리, 실기기는 실제 환경 재현에 유리 | 일부 앱은 `build.prop`이나 **Play Integrity**(과거 SafetyNet Attestation은 2025년 단계적 종료) 신호를 확인해 동작을 제한함 |
 
@@ -101,7 +102,7 @@ flowchart LR
 - `apktool`로 재조립한 APK가 정상 서명 후 설치/실행되는지 확인한다.
 - `frida-server` 버전이 호스트의 `frida-tools` 버전 및 대상 기기 아키텍처(`arm64` 등)와 정확히 일치하는지 확인한다.
 - 에뮬레이터에서 앱의 핵심 기능이 정상 동작하는지 확인하고, 제한되면 실기기 전환을 검토한다.
-- 참고: [jadx (GitHub)](https://github.com/skylot/jadx), [Apktool 공식 사이트](https://apktool.org/), [Frida — Modes of operation](https://frida.re/docs/modes/), [OWASP MASTG — Root Detection](https://mas.owasp.org/MASTG/knowledge/android/MASVS-RESILIENCE/MASTG-KNOW-0027/), [Android — Play Integrity 판정 유형](https://developer.android.com/google/play/integrity/verdicts)
+- 참고: [jadx (GitHub)](https://github.com/skylot/jadx), [Apktool 공식 사이트](https://apktool.org/), [APKToolGUI (GitHub)](https://github.com/AndnixSH/APKToolGUI), [Ghidra](https://ghidra-sre.org/), [Frida — Modes of operation](https://frida.re/docs/modes/), [OWASP MASTG — Root Detection](https://mas.owasp.org/MASTG/knowledge/android/MASVS-RESILIENCE/MASTG-KNOW-0027/), [Android — Play Integrity 판정 유형](https://developer.android.com/google/play/integrity/verdicts)
 
 ---
 
@@ -126,6 +127,19 @@ flowchart LR
 | **MASVS-CODE** | 코드 품질 (Code Quality) | 디버그 플래그 제거, 바이너리 보호 기법, 클라이언트-서버 API 계약 검증 | [[모바일 취약점 진단 — 안드로이드 정적분석]], [[모바일 취약점 진단 — iOS 정적분석]], [[모바일 취약점 진단 — 앱 바이너리에서 API 계약 추출하기]] |
 | **MASVS-RESILIENCE** | 리버싱·변조 저항성 (Resilience) | 루팅/탈옥·Frida 탐지 및 하드웨어 기반 기기 신뢰 증명(Attestation) | [[모바일 취약점 진단 — Frida 동적분석과 네트워크]], [[모바일 취약점 진단 — 기기 신뢰 공격(Device Attestation 우회)]] |
 | **MASVS-PRIVACY** | 프라이버시 (Privacy) | 기기 내 개인정보 식별자 노출 및 클립보드·로그 유출 통제 | [[모바일 취약점 진단 — 로컬 저장소 포렌식]] (개인정보 저장 관점) |
+
+### 국내 실무 기준(주요정보통신기반시설·전자금융)과 OWASP MASVS의 대응
+
+국내 주요정보통신기반시설이나 전자금융기반시설 모바일 앱 진단에서는 기관·감독당국이 정한 점검 기준을 따르지만, 실제 기술 검증 항목을 펼쳐 보면 OWASP MASVS의 8개 영역과 대부분 대응됩니다. 특히 국내 금융·공공 실무는 해외 기준에서 심층 방어(`MASVS-RESILIENCE`)로 분류하는 앱 위변조 방지, 루팅/탈옥·디버깅 탐지, 난독화, 화면 캡처·키보드 캐시 차단을 기본 통제로 엄격하게 요구하는 편입니다. 반면 앱이 호출하는 백엔드 API의 입력값 검증이나 권한 통제는 클라이언트 분석만으로 판단할 수 없으므로, 서버 측 검증을 반드시 함께 수행해야 합니다. 따라서 실무에서는 발주처가 요구하는 국내 분류 체계를 따르되, 기술적 검증 절차와 근거는 MASVS·MASTG 기준으로 교차 확인해 두면 점검 항목 누락을 줄일 수 있습니다.
+
+| 국내 실무 점검 축 | 대응 OWASP MASVS 카테고리 | 실무 확인 관점 (일반 보안 원리) |
+|---|---|---|
+| **중요정보 저장·전송 암호화** | `MASVS-STORAGE`, `MASVS-CRYPTO`, `MASVS-NETWORK` | 기기 내 평문 민감정보 저장 여부, 안전한 암호 알고리즘·키 관리 적용 여부, TLS 구간 암호화 및 인증서 검증 강도 |
+| **인증·세션 관리** | `MASVS-AUTH` | 로그인·토큰 갱신·세션 만료 통제, 클라이언트 인증 우회 가능성 및 기기·사용자 바인딩 검증 |
+| **위변조·루팅/탈옥·디버깅 방지** | `MASVS-RESILIENCE`, `MASVS-CODE` | 앱 리패키징·바이너리 변조 탐지, 루팅/탈옥·동적 후킹·디버거 부착 차단 및 릴리스 디버그 플래그 제거 |
+| **소스코드 난독화** | `MASVS-RESILIENCE` | 디컴파일 시 핵심 로직·심볼 노출 최소화(R8/ProGuard·상용 난독화 적용 수준과 문자열 보호 한계 확인) |
+| **화면 캡처·키보드 캐시·로그 노출 차단** | `MASVS-STORAGE`, `MASVS-PLATFORM`, `MASVS-PRIVACY` | 백그라운드 스냅샷·화면 캡처(`FLAG_SECURE` 등), 자동완성·클립보드 캐시, 시스템 로그를 통한 민감정보 유출 통제 |
+| **서버 측 입력값·권한 검증** | `MASVS-AUTH`, `MASVS-CODE`, `MASVS-PLATFORM` | 클라이언트 검증에 의존하지 않는 서버 측 입력값·파라미터 검증, 객체 단위 접근 통제(IDOR 방지) 및 IPC·WebView 경계 입력 검증 |
 
 ### 체크 포인트
 - 진단 보고서에 취약점을 적을 때 Mobile Top 10의 `M-번호`가 아니라 `MASVS-카테고리-번호`(예: `MASVS-STORAGE-1`) 형식으로 매핑되는지 확인한다.
