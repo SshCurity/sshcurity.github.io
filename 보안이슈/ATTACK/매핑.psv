@@ -1179,3 +1179,17 @@ D20261227-orion-partner-portal-breach|TA0001|T1078.004|확인|연합뉴스 경�
 D20261227-orion-partner-portal-breach|TA0009|T1213|확인|연합뉴스 경유 오리온 공식 발표 확인: 상생협력포털 첨부파일·게시글 무단 조회로 협력사 개인정보(주민등록번호 포함)와 내부 임직원 연락처 65건을 포함해 총 2,440건 유출
 D20261227-gist-openhpc-ai-breach|TA0009|T1213|추정|보안뉴스 보도: GIST 슈퍼컴퓨팅센터 AI 플랫폼(OpenHPC) 외부 해킹으로 회원 329명의 성명·아이디·휴대전화번호·이메일 유출 보도(1차 기관 공지 미확인으로 추정)
 D20261227-khu-info21-portal-breach|TA0009|T1213|추정|데일리시큐·제민일보 보도: 경희대학교 홈페이지 및 학사·행정 포털(인포21) 약 7시간 비정상 접근으로 재학생·졸업생의 주민등록번호·외국인등록번호·휴대전화번호·이메일·암호화 비밀번호 유출 보도(1차 기관 공지 미확인으로 추정)
+D20261228-nhg-health-singapore-1100k-breach|TA0001|T1190|확인|NHG Health·Synapxe 공식 발표(BleepingComputer 보도): 외부 클라우드 CRM 내 고객 설문조사 벤더 서비스의 애플리케이션 약점을 악용해 8~9월 세 차례 비인가 접근
+D20261228-nhg-health-singapore-1100k-breach|TA0009|T1213|추정|NHG Health·Synapxe 공식 발표: 비인가 접근으로 CRM 내 약 110만 명의 성명·연락처·NRIC·만성질환 행정코드 노출 확인(당국이 외부 반출·변조 흔적은 미확인이라 밝혀 추정)
+D20261228-vodafone-uk-25k-breach|TA0009|T1213|추정|Vodafone UK 공식 공지(BleepingComputer·The Guardian 보도): 디지털 환경 일부 비인가 접근으로 2만 5천 명 미만 영국 고객의 연락처·은행 계좌번호·분류코드·부분 카드정보·최근 단말 구매 이력이 노출될 수 있는 범위로 확인(실제 반출 세부 미공개로 추정)
+D20261228-nexi-42k-payment-breach|TA0009|T1213|확인|Nexi 공식 공지(The Hacker News·SCWorld 보도): 결제 시스템 비인가 접근으로 약 4만 2천 건 결제 거래의 카드 정보(극소수 건은 CVV·고객 연락처 포함) 노출
+D20261228-bescom-lockbit3-ransomware|TA0040|T1486|추정|The Hindu·New Indian Express 경찰 고소장(FIR) 인용 보도: LockBit 3.0 랜섬웨어로 외부 위탁 Microsoft Azure 옥상 태양광 신청 서버 및 MySQL 8.0 DB 암호화(1차 기관 공지 미확인으로 추정)
+D20261228-opnsense-wordpress-351k-campaign|TA0042|T1584|확인|Censys 연구(The Hacker News 보도): 인도네시아 대학 네트워크의 FreeBSD 기반 OPNsense 방화벽을 장악해 프록시·작업 디렉터리·콜백 인프라로 악용
+D20261228-opnsense-wordpress-351k-campaign|TA0043|T1595|확인|Censys 연구: 장악한 대학 OPNsense 방화벽 인프라에서 351,000개 이상 WordPress 사이트의 취약 플러그인을 자동 스캔
+D20261228-opnsense-wordpress-351k-campaign|TA0001|T1190|확인|Censys 연구: Contact Form 7 파일 업로드 애드온·Forminator 등 WordPress 플러그인 14개 CVE(비인증 파일 업로드)를 자동 악용해 침투
+D20261228-opnsense-wordpress-351k-campaign|TA0003|T1505.003|확인|Censys 연구: 침투에 성공한 WordPress 사이트에 지속적 원격 접근용 Alfa Team 웹셸 설치
+D20261228-opnsense-wordpress-351k-campaign|TA0011|T1102|확인|Censys 연구: WordPress 공격 성공 결과와 수집 텔레메트리를 Telegram(정상 웹서비스)으로 운영자에게 보고
+D20261228-toss-nightfall-4507-breach|TA0001|T1199|확인|토스 공식 공지(toss.im/notices/26426) 직접 확인: 외부 보안 솔루션(DLP·언론 보도 기준 나이트폴) 침해로 토스가 부여한 사내 업무 도구 접근 키가 탈취·악용돼 2차 침해 발생
+D20261228-toss-nightfall-4507-breach|TA0009|T1213|확인|토스 공식 공지 직접 확인: 12/24 04:47~09:30 탈취된 접근 키로 사내 업무 도구에 접근해 계열사·제휴업체 임직원 총 4,507명(언론 보도 수치)의 이름·이메일·프로필 사진 등 개인정보 조회·유출
+D20261228-twosome-lgcns-nexthr-breach|TA0001|T1199|확인|언론 경유 투썸플레이스 공식 공지 확인: 인사시스템(NextHR) 위탁 운영사인 LG CNS의 고객지원 서비스(G-CSS) 외부 불법 접근을 통해 고객사 임직원 데이터로 파급
+D20261228-twosome-lgcns-nexthr-breach|TA0009|T1213|확인|언론 경유 투썸플레이스 공식 공지 확인: 전·현직 임직원의 주민등록번호·급여 및 상여 지급 내역·근태기록·연락처·가족 생년월일 등 개인정보 유출
