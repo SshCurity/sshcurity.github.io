@@ -5,14 +5,14 @@ export type LearningOrderItem = Pick<FileTrieNode, "displayName" | "isFolder">
 // Keep every dependency inside this function: Explorer serializes it with toString().
 export const learningOrderSort = (a: LearningOrderItem, b: LearningOrderItem) => {
   const folderOrder = [
-    "모의해킹 기초",
-    "웹취약점",
-    "시큐어코딩",
-    "모바일취약점",
-    "클라우드인프라",
-    "OSCP",
-    "LLM",
-    "도구",
+    ["모의해킹 기초", "Pentesting Basics"],
+    ["웹취약점", "Web Vulnerabilities"],
+    ["시큐어코딩", "Secure Coding"],
+    ["모바일취약점", "Mobile Security"],
+    ["클라우드인프라", "Cloud & Infra Security"],
+    ["OSCP", "OSCP / Offensive Security"],
+    ["LLM", "LLM / AI Security"],
+    ["도구", "Tools & Automation"],
   ]
 
   const fileOrder = [
@@ -121,8 +121,8 @@ export const learningOrderSort = (a: LearningOrderItem, b: LearningOrderItem) =>
   if (a.isFolder && b.isFolder) {
     const aFolder = a.displayName.replace(/-/g, " ")
     const bFolder = b.displayName.replace(/-/g, " ")
-    const ai = folderOrder.findIndex((prefix) => aFolder.startsWith(prefix))
-    const bi = folderOrder.findIndex((prefix) => bFolder.startsWith(prefix))
+    const ai = folderOrder.findIndex((prefixes) => prefixes.some((prefix) => aFolder.startsWith(prefix)))
+    const bi = folderOrder.findIndex((prefixes) => prefixes.some((prefix) => bFolder.startsWith(prefix)))
     const diff = (ai === -1 ? folderOrder.length : ai) - (bi === -1 ? folderOrder.length : bi)
     if (diff !== 0) return diff
   } else if (!a.isFolder && !b.isFolder) {
