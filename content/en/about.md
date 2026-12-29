@@ -29,7 +29,7 @@ Drafts are written with AI assistance, then cross-checked against official docum
 
 ## Contact
 
-- GitHub: [sshcurity](https://github.com/sshcurity)
+- GitHub: [SshCurity](https://github.com/SshCurity)
 
 ## Advertising
 
