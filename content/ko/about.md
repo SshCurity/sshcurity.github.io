@@ -13,6 +13,7 @@ description: "SshCurity 소개 — 운영자, 글쓰기 방식, 연락 방법"
 
 <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 14px 0;">
   <a href="/ko/OSCP/OSCP-합격-후기"><img src="/ko/OSCP/images/oscp-plus-badge.png" alt="OffSec OSCP+ Certified 2026.12" width="110" /></a>
+  <a href="/ko/OSCP/OSCP-합격-후기"><img src="/ko/OSCP/images/oscp-badge.png" alt="OffSec OSCP Certified 2026.12" width="110" /></a>
 </div>
 
 - **OSCP+** (OffSec Certified Professional Plus, 2026.12 취득) — [[OSCP 합격 후기]]

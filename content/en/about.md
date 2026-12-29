@@ -13,6 +13,7 @@ A personal security-engineering blog built on four years of penetration-testing 
 
 <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 14px 0;">
   <a href="/en/OSCP/OSCP+-Pass-Review"><img src="/ko/OSCP/images/oscp-plus-badge.png" alt="OffSec OSCP+ Certified Dec 2026" width="110" /></a>
+  <a href="/en/OSCP/OSCP+-Pass-Review"><img src="/ko/OSCP/images/oscp-badge.png" alt="OffSec OSCP Certified Dec 2026" width="110" /></a>
 </div>
 
 - **OSCP+** (OffSec Certified Professional Plus, earned Dec 2026) — [[OSCP+ Pass Review]]
