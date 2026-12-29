@@ -1193,3 +1193,15 @@ D20261228-toss-nightfall-4507-breach|TA0001|T1199|확인|토스 공식 공지(to
 D20261228-toss-nightfall-4507-breach|TA0009|T1213|확인|토스 공식 공지 직접 확인: 12/24 04:47~09:30 탈취된 접근 키로 사내 업무 도구에 접근해 계열사·제휴업체 임직원 총 4,507명(언론 보도 수치)의 이름·이메일·프로필 사진 등 개인정보 조회·유출
 D20261228-twosome-lgcns-nexthr-breach|TA0001|T1199|확인|언론 경유 투썸플레이스 공식 공지 확인: 인사시스템(NextHR) 위탁 운영사인 LG CNS의 고객지원 서비스(G-CSS) 외부 불법 접근을 통해 고객사 임직원 데이터로 파급
 D20261228-twosome-lgcns-nexthr-breach|TA0009|T1213|확인|언론 경유 투썸플레이스 공식 공지 확인: 전·현직 임직원의 주민등록번호·급여 및 상여 지급 내역·근태기록·연락처·가족 생년월일 등 개인정보 유출
+D20261229-sonicwall-sma1000-kev|TA0001|T1190|확인|CISA KEV 등재 — SMA1000 관리 콘솔 REST API 인증 우회(CVE-2026-152654) 실전 악용
+D20261229-movabletype-code-injection-kev|TA0001|T1190|확인|CISA KEV 등재 — Movable Type 리스팅 프레임워크 무인증 코드 주입(CVE-2026-139968) 실전 악용
+D20261229-movabletype-code-injection-kev|TA0002|T1059|추정|취약점 악용 시 임의 Perl 스크립트 실행 가능(CISA·Six Apart 기술 설명 기준)
+D20261229-rocket-rte-web-proxy-kev|TA0001|T1190|확인|CISA KEV 등재 — RTE Web 인증 누락(CVE-2026-155261) 실전 악용
+D20261229-rocket-rte-web-proxy-kev|TA0011|T1090|추정|취약 서버를 무인증 WebSocket TCP 프록시로 악용해 비공개 내부 호스트·네트워크 접근 가능
+D20261229-halopsa-halo2shell-rce|TA0001|T1190|후보|HaloPSA 공개 웹 API 무인증 SQL 주입 취약점 악용 가능(PoC 공개·실전 악용 시 적용)
+D20261229-halopsa-halo2shell-rce|TA0003|T1098|후보|DB 레코드 주입으로 무단 관리자 API 키 생성·위조 가능(PoC 공개·실전 악용 시 적용)
+D20261229-halopsa-halo2shell-rce|TA0002|T1059|후보|내장 변환 유틸리티 악용으로 SYSTEM 권한 임의 명령 실행 가능(PoC 공개·실전 악용 시 적용)
+D20261229-phoenix-contact-cyberattack|TA0009|T1213|추정|Phoenix Contact 공식 확인 데이터 탈취 정황(세부 침투·반출 경로 조사 중)
+D20261229-wyoming-state-breach-bison-shield|TA0001|T1190|추정|와이오밍주 당국이 AI 보조 도구를 이용한 웹 서버·소프트웨어 취약점 악용 정황 발표
+D20261229-wyoming-state-breach-bison-shield|TA0009|T1213|확인|12월 28일 주지사 공식 발표로 주 공무원·주민 개인정보 탈취 확인
+D20261229-kyobo-securities-992-breach|TA0009|T1213|확인|비로그인 웹 조회 서비스에 외부 IP 비정상 반복 접근으로 고객 857명·임직원 135명 정보 유출(교보증권 공식 공지·언론 확인)
