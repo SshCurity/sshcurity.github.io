@@ -9,7 +9,7 @@ A personal security-engineering blog built on four years of penetration-testing 
 
 ## Certifications
 
-- **OSCP+** (OffSec Certified Professional Plus, earned Dec 2026)
+- **OSCP+** (OffSec Certified Professional Plus, earned Dec 2026) — [[OSCP+ Pass Review]]
 
 ## How articles are written
 

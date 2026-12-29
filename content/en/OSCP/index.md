@@ -5,6 +5,10 @@ title: "OSCP / Offensive Security (translation pending)"
 > [!note] Translation status
 > This track is a structural placeholder for phase 2. None of the articles below have an English translation yet — each link below opens the Korean original.
 
+## Published (English)
+
+- [[OSCP+ Pass Review]] — Preparing with PG Practice, HTB Notes, and a Master Cheatsheet
+
 ## Translation backlog
 
 - [ ] [[AD 심화 — ACL 권한 체인과 DCSync 완성]]
