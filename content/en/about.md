@@ -5,7 +5,7 @@ description: "About SshCurity — who writes it, how, and how to reach them"
 
 ## SshCurity
 
-> *Quiet and solid like SSH — Ssh (Shh) + Security*
+> *Ssh (Shh) + Security*
 
 A personal security-engineering blog built on four years of penetration-testing experience, organizing security concepts as **principle → architecture → diagnostic method → defense**. Topics include web/mobile/cloud security, Active Directory (OSCP), LLM/AI security, secure coding, and the diagnostic tools built along the way.
 
