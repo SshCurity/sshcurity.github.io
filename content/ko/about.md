@@ -13,6 +13,10 @@ description: "SshCurity 소개 — 운영자, 글쓰기 방식, 연락 방법"
 
 - **OSCP+** (OffSec Certified Professional Plus, 2026.12 취득) — [[OSCP 합격 후기]]
 
+## 취약점 제보 (CVE)
+
+- **CVE-2026-116592** (`nodejs/undici`, High · CVSS 7.4, 2026.11 공개) — Reporter 등재 ([GitHub Security Advisory](https://github.com/nodejs/undici/security/advisories/GHSA-mqg3-3v4r-cm32))
+
 ## 글쓰기 방식
 
 글은 AI를 활용해 초안을 작성하고, 공식 문서·공개 자료·직접 실습한 결과로 교차 검토합니다. 틀리거나 보완할 내용이 있으면 언제든 알려주세요.

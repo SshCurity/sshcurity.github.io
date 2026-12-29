@@ -13,6 +13,10 @@ A personal security-engineering blog built on four years of penetration-testing 
 
 - **OSCP+** (OffSec Certified Professional Plus, earned Dec 2026) — [[OSCP+ Pass Review]]
 
+## CVE Contributions
+
+- **CVE-2026-116592** (`nodejs/undici`, High · CVSS 7.4, published Nov 2026) — Credited Reporter ([GitHub Security Advisory](https://github.com/nodejs/undici/security/advisories/GHSA-mqg3-3v4r-cm32))
+
 ## How articles are written
 
 Drafts are written with AI assistance, then cross-checked against official documentation, public references, and hands-on testing. Corrections and suggestions are always welcome.
