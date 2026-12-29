@@ -9,7 +9,7 @@ tags:
   - HTB
 ---
 
-![OSCP+ 인증서 (2026-12-28 취득)](./images/oscp-plus-cert.jpg)
+![OSCP+ 인증서 (2026-12-28 취득)](/ko/OSCP/images/oscp-plus-cert.jpg)
 
 > [!note] 안내
 > OffSec 시험 비밀유지 규정(Exam Guide)에 따라 시험 머신 이름, 취약점, 풀이 과정 등 시험 관련 스포일러는 일절 포함하지 않았습니다. 준비 과정과 복습 방식, 시험장 체감 포인트 위주로 정리했습니다.
