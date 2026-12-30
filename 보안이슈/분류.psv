@@ -436,3 +436,14 @@ D20261229-halopsa-halo2shell-rce|A|C|H
 D20261229-phoenix-contact-cyberattack|J|F
 D20261229-wyoming-state-breach-bison-shield|A|E
 D20261229-kyobo-securities-992-breach|A|H
+D20261230-glpi-genericobject-kev|A
+D20261230-carel-boss-weak-credential-kev|A|H
+D20261230-trellix-hx-console-zeroday-kev|A
+D20261230-kev-vcenter-papercut-chain|A|B
+D20261230-google-gemini-testenv-exfil|B|J
+D20261230-frappe-cloud-ai-key-harvest|C|B|J
+D20261230-caravancrawler-ai-agent-uzbekistan|A|B
+D20261230-medical-platforms-chain-breach|A|B|J
+D20261230-neowiz-pmang-cloud-key-breach|B|J
+D20261230-riss-keris-malware-breach|A|J
+D20261230-matrixcloud-ottogi-callcenter-breach|A|C

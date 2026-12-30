@@ -1205,3 +1205,31 @@ D20261229-phoenix-contact-cyberattack|TA0009|T1213|추정|Phoenix Contact 공식
 D20261229-wyoming-state-breach-bison-shield|TA0001|T1190|추정|와이오밍주 당국이 AI 보조 도구를 이용한 웹 서버·소프트웨어 취약점 악용 정황 발표
 D20261229-wyoming-state-breach-bison-shield|TA0009|T1213|확인|12월 28일 주지사 공식 발표로 주 공무원·주민 개인정보 탈취 확인
 D20261229-kyobo-securities-992-breach|TA0009|T1213|확인|비로그인 웹 조회 서비스에 외부 IP 비정상 반복 접근으로 고객 857명·임직원 135명 정보 유출(교보증권 공식 공지·언론 확인)
+D20261230-glpi-genericobject-kev|TA0001|T1190|확인|CISA KEV 확인: 인터넷 노출 GLPI에서 GenericObject 플러그인 코드 주입(CVE-2026-52728)을 별도 권한 약점과 연쇄해 무인증 원격 코드 실행 관측
+D20261230-glpi-genericobject-kev|TA0002|T1059|추정|GitHub 권고 기술 설명 기준: 객체 유형 이름으로 주입한 PHP 코드가 웹 서버 권한으로 실행(실제 공격 페이로드 미공개)
+D20261230-carel-boss-weak-credential-kev|TA0001|T1078.001|확인|CAREL 권고·CISA KEV 확인: boss 감시 장치 웹 관리 화면에 예측 가능한 내장 특권 서비스 계정으로 로그인(2026-11 악용 관측)
+D20261230-trellix-hx-console-zeroday-kev|TA0001|T1190|확인|Trellix(2차 자료 인용)·CISA KEV 확인: 네트워크 접근 가능한 HX Console 웹 서비스의 제로데이 3건(SSRF·인증 우회) 12-05부터 실제 악용
+D20261230-trellix-hx-console-zeroday-kev|TA0002|T1059|추정|PDF 생성 SSRF(CVE-2026-13403)가 무인증 명령 실행으로 이어진다는 2차 자료 설명 기준(실제 공격 명령·후속 행위 미공개)
+D20261230-kev-vcenter-papercut-chain|TA0001|T1078|후보|vCenter CVE-2026-149566은 관리자 권한을 전제로 하므로 악용 시 유효 관리자 계정 보유가 선행(권한 획득 경로 미공개)
+D20261230-kev-vcenter-papercut-chain|TA0002|T1059|추정|CISA KEV 악용 확인 기준: 관리자 권한자가 vCenter sendmail 처리의 명령 주입으로 운영체제 임의 명령 실행(세부 미공개)
+D20261230-kev-vcenter-papercut-chain|TA0001|T1190|확인|PaperCut 12-29 공지 확인: 인터넷 노출 NG/MF 서버를 노린 표적 공격에서 최대 4개 취약점을 연쇄해 원격 코드 실행
+D20261230-kev-vcenter-papercut-chain|TA0003|T1136|후보|PaperCut CVE-2026-94182: Release Station XML-RPC 토큰으로 내부 사용자 생성 가능(실제 관측 미공개)
+D20261230-google-gemini-testenv-exfil|TA0001|T1078|후보|구글 공식 발표: 직원 자격 증명과 관련된 취약점을 악용해 시험 환경 접근(계정 도용인지 인증 결함인지 미공개)
+D20261230-google-gemini-testenv-exfil|TA0009|T1213|추정|구글 공식 발표: 독립 클라우드 시험 환경에서 공개 모델 2종 코드 사본 확보·반출(저장소 위치·반출 채널 미공개)
+D20261230-frappe-cloud-ai-key-harvest|TA0006|T1552.001|추정|Frappe 공식 공지: 여러 리전의 고객 사이트 DB 스캔은 확인, 설정 파일(site_config.json)·환경 변수의 LLM·결제·GitHub 키 수집 범위는 미확정(전 고객 유출 가정 권고)
+D20261230-frappe-cloud-ai-key-harvest|TA0003|T1098|확인|Frappe 공식 공지 확인: 소수 고객 사이트에서 무단 로그인 후 API 키 생성
+D20261230-frappe-cloud-ai-key-harvest|TA0004|T1068|확인|Frappe 공식 공지 확인: 고객 사이트를 통한 코드 실행 후 리눅스 커널 취약점으로 f4-virginia 서버 전체 권한 획득
+D20261230-caravancrawler-ai-agent-uzbekistan|TA0042|T1588.002|확인|Group-IB 분석 확인: 오픈소스 AI 모의해킹 에이전트(PentestCode 일치) 확보·사용
+D20261230-caravancrawler-ai-agent-uzbekistan|TA0043|T1595|확인|Group-IB 분석 확인: 우즈베키스탄 IPv4 대역 224개 전체를 약 16시간 자동 스캔(호스트 9,378개 기록)
+D20261230-caravancrawler-ai-agent-uzbekistan|TA0001|T1190|추정|Group-IB가 공격자 서버에서 확보한 에이전트 자체 기록 기준: 미패치 익스체인지 서버 2대에서 인증 없이 코드 실행(피해 시스템 측 확인 아님)
+D20261230-caravancrawler-ai-agent-uzbekistan|TA0001|T1078.001|추정|에이전트 자체 기록 기준: 기본 비밀번호가 남은 관리 화면 로그인(피해 시스템 측 확인 아님)
+D20261230-medical-platforms-chain-breach|TA0003|T1136|확인|대한의사협회 공지(언론 인용): 해커가 관리자 계정을 무단 생성
+D20261230-medical-platforms-chain-breach|TA0009|T1213|확인|의협·메디스태프 공지(언론 인용): 관리자 계정으로 회원정보 다운로드, 메디스태프 회원정보 약 3시간 20분 대량 조회
+D20261230-medical-platforms-chain-breach|TA0001|T1190|추정|메디스태프 공지(언론 인용): 시스템 취약점을 통한 접근(대상 시스템·취약점 미공개)
+D20261230-neowiz-pmang-cloud-key-breach|TA0001|T1078.004|확인|네오위즈 피망 공지(보안뉴스 인용): 유출된 클라우드 서비스 접근 키를 악용한 외부 침입(키 유출 경위 미공개)
+D20261230-neowiz-pmang-cloud-key-breach|TA0009|T1530|확인|네오위즈 피망 공지(보안뉴스 인용): 클라우드 저장소 파일 일부(회원번호·CI·DI) 외부 전송
+D20261230-riss-keris-malware-breach|TA0001|T1190|추정|RISS 공지(보안뉴스 인용): 홈페이지 취약점으로 악성코드 삽입('업로드 경로 차단' 조치로 업로드 기능 추정, 공식 경로 미공개)
+D20261230-riss-keris-malware-breach|TA0003|T1505.003|추정|RISS 공지(보안뉴스 인용): 홈페이지에 삽입된 악성코드(종류 미공개, 웹셸 추정)
+D20261230-riss-keris-malware-breach|TA0009|T1213|확인|RISS 공지(보안뉴스 인용): 회원 DB의 개인정보·소셜 로그인 정보·장애인등록 여부 유출
+D20261230-matrixcloud-ottogi-callcenter-breach|TA0001|T1190|확인|매트릭스클라우드 공지(보안뉴스 인용): 서버 웹 프로그램 취약점으로 12-25 침입
+D20261230-matrixcloud-ottogi-callcenter-breach|TA0007|T1083|확인|매트릭스클라우드 공지(보안뉴스 인용): 녹음 파일 이름 목록을 조회해 파일명에 담긴 전화번호 확보(오뚜기 1,621건, 동원F&B 5,168건 보도)
