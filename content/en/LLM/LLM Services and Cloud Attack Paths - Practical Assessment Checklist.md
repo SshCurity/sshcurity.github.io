@@ -216,7 +216,7 @@ Shared link description: CANARY-WEB-SHARE-2026
 
 **💡 One-line analogy**: This is the post-expansion path where requests that passed through the web and AI layers spread to **storage (S3), serverless functions (Lambda), identity certificate issuers (IMDS · IAM), and vaults (Secrets Manager) inside the cloud data center**.
 
-*(For the privilege escalation principles of AWS IAM itself, also refer to [[Cloud Infrastructure Assessment - AWS IAM Privilege Escalation Chain|Cloud Infrastructure Assessment — AWS IAM Privilege Escalation Chain]], and for IMDS theft, also refer to [[클라우드 인프라 진단 — IMDS SSRF로 자격증명 탈취|Cloud Infrastructure Assessment — Credential Theft via IMDS SSRF]].)*
+*(For the privilege escalation principles of AWS IAM itself, also refer to [[Cloud Infrastructure Assessment - AWS IAM Privilege Escalation Chain|Cloud Infrastructure Assessment — AWS IAM Privilege Escalation Chain]], and for IMDS theft, also refer to [[Cloud Infrastructure Assessment - Credential Theft via IMDS SSRF|Cloud Infrastructure Assessment — Credential Theft via IMDS SSRF]].)*
 
 | Path code | Cloud attack chain | Core vulnerability points and assessment check points |
 |---|---|---|

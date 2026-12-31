@@ -22,7 +22,7 @@ tags:
 
 The scenario of "one web flaw leads to full domain compromise" in an organization running hybrid cloud (on-prem AD plus Kubernetes plus a public cloud) isn't new. What makes this report worth discussing isn't the individual steps — it's the claim, made in the source, that the chain was carried out by an autonomous AI agent rather than a human, backed by mechanical behavioral evidence left in the logs: a fixed client identifier, an abnormally uniform request cadence, and a consistent naming scheme for throwaway objects. The techniques themselves are all publicly known; what's new is the observation that execution speed and consistency can themselves be a detection signal.
 
-Kubernetes-to-node/cluster escape conditions are covered in [[클라우드 인프라 진단 — 컨테이너·Kubernetes 탈출]], and Azure-style metadata-service token theft is covered in [[클라우드 인프라 진단 — IMDS SSRF로 자격증명 탈취]] — both in Korean on this site. This post looks at how those pieces connect into one chain in practice, using the public incident write-up as the occasion.
+Kubernetes-to-node/cluster escape conditions are covered in [[Cloud Infrastructure Assessment - Container and Kubernetes Escape]], and Azure-style metadata-service token theft is covered in [[Cloud Infrastructure Assessment - Credential Theft via IMDS SSRF]]. This post looks at how those pieces connect into one chain in practice, using the public incident write-up as the occasion.
 
 ## 1. The general shape of a hybrid attack chain
 
