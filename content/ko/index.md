@@ -219,6 +219,8 @@ flowchart LR
   - [[취약점 진단 툴에 MCP 붙이기 — Ghidra · Burp · jadx를 Claude에 연동하기]]
   - [[Rea 써봤다 — MCP로 붙는 AI 역공학 에이전트 도구]]
   - [[Hera — Frida 기반 동적 보안 분석 워크벤치를 직접 만들다]]
+  - [[Ohh_Omni 제작기 — 3단계 모의해킹·취약점 진단 데스크톱 플랫폼 설계]]
+  - [[Ohh_vulnreport 제작기 — 인프라 취약점 진단 자동화와 Word 보고서 엔진]]
 - **Step 2. AI 에이전트 교차검증 및 서비스·인프라 자동화**
   - [[Claude 작업을 Codex로 교차검증하기 — MCP로 두 AI 붙이기]]
   - [[AI한테 윈도우용 프로그램 개발을 통째로 맡겨보았다 — Gemini CLI 바이브 코딩 후기]]
