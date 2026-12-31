@@ -1,17 +1,16 @@
 ---
-title: "LLM / AI Security (translation pending)"
+title: "LLM / AI Security"
 ---
 
 > [!note] Translation status
-> This track is a structural placeholder for phase 2. None of the articles below have an English translation yet — each link below opens the Korean original.
+> Every article in this track is available in English. The Korean originals remain the primary, continuously maintained versions — see the [Korean track](/ko/LLM/) for the latest updates.
 
-## Translation backlog
+## Published (English)
 
-- [ ] [[LLM 서비스와 클라우드 공격 경로 — 실무 진단 체크리스트]]
-- [ ] [[LLM 애플리케이션 모의해킹 14개 취약점 진단]]
-- [ ] [[LLM 입문 — 거대언어모델·에이전트·RAG 개념 정리]]
-- [ ] [[LLM·AI 서비스 CVE와 공개 PoC 카탈로그]]
-- [ ] [[OWASP Top 10 for LLM 2025 심화 해설]]
-- [ ] [[PortSwigger Web LLM Attacks 랩 실습 — 과도한 권한부터 인다이렉트 인젝션까지]]
-- [ ] [[보안 진단 학습 자료실]]
-
+- [[LLM Intro - LLM, Agent, and RAG Concepts|LLM Intro — LLM, Agent, and RAG Concepts]]
+- [[OWASP Top 10 for LLM 2025 - In-Depth Guide|OWASP Top 10 for LLM 2025 In-Depth Commentary]]
+- [[LLM Application Pentesting - 14 Vulnerability Assessments|LLM Application Pentesting — 14 Vulnerability Assessments]]
+- [[PortSwigger Web LLM Attacks Labs - From Excessive Agency to Indirect Injection|PortSwigger Web LLM Attacks Labs — From Excessive Agency to Indirect Injection]]
+- [[LLM Services and Cloud Attack Paths - Practical Assessment Checklist|LLM Services and Cloud Attack Paths — Practical Assessment Checklist]]
+- [[LLM and AI Service CVE and Public PoC Catalog|LLM and AI Service CVEs and Public PoC Catalog]]
+- [[Security Assessment Study Resources]] — a roadmap hub that orders the assessment series for study

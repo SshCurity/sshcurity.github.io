@@ -2,8 +2,8 @@
 title: SshCurity
 ---
 
-> [!note] English version — structure only
-> This is a skeleton of the English site. Article bodies have not been translated yet (translation is phase 2 of this redesign); each track page below only lists which Korean articles are pending translation. For the full, currently-maintained content, read the [Korean version](/ko/).
+> [!note] English version — translation in progress
+> The English site mirrors the Korean structure. The LLM · AI Security track is fully translated; the other track pages list which articles are available in English and which still open the Korean original. For the full, continuously maintained content, read the [Korean version](/ko/).
 
 SshCurity is a security engineering blog: application security testing, OSCP/Active Directory, mobile, cloud, LLM/AI security, secure coding, and the tools built along the way. Pick a track below.
 
