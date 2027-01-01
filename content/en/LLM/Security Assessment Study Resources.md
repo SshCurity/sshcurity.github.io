@@ -29,7 +29,7 @@ flowchart LR
 
 | Stage | Study Track | Core Linked Documents | Key Competencies (What You'll Be Able to Do) | Recommended Practice and Verification |
 |---|---|---|---|---|
-| **Step 1** | **Web Vulnerability Fundamentals** | [[웹 취약점 진단 기법 입문 — XXE, SSRF부터 SQLi, XSS까지\|Web Vulnerability Assessment Intro — From XXE and SSRF to SQLi and XSS]] | Understanding HTTP request/response structure and identifying server/client trust boundaries | In a local lab, trace where input enters parsers, databases, and browsers |
+| **Step 1** | **Web Vulnerability Fundamentals** | [[Web Vulnerability Assessment Intro - From XXE and SSRF to SQLi and XSS\|Web Vulnerability Assessment Intro — From XXE and SSRF to SQLi and XSS]] | Understanding HTTP request/response structure and identifying server/client trust boundaries | In a local lab, trace where input enters parsers, databases, and browsers |
 | **Step 2** | **Web Vulnerability Advanced** | [[웹 취약점 진단 심화 — 실무에서 보는 기법들\|Web Vulnerability Assessment Advanced — Techniques Seen in Practice]] | File upload conversion pipelines, web caches, asynchronous protocols, infrastructure-linked analysis | Design multi-step chain scenarios rather than single requests |
 | **Step 3** | **LLM Security Basics and Practice** | [[LLM Intro - LLM, Agent, and RAG Concepts\|LLM Intro — LLM, Agent, and RAG Concepts]]<br/>[[OWASP Top 10 for LLM 2025 - In-Depth Guide\|OWASP Top 10 for LLM 2025 In-Depth Commentary]]<br/>[[LLM Application Pentesting - 14 Vulnerability Assessments\|LLM Application Pentesting — 14 Vulnerability Assessments]]<br/>[[PortSwigger Web LLM Attacks Labs - From Excessive Agency to Indirect Injection\|PortSwigger Web LLM Attacks Lab — From Excessive Permissions to Indirect Injection]] | Understanding context windows, RAG, and agent structures, and practicing the 14 items across the three attack surfaces (integration, agent, model) | Solve the 3 PortSwigger Web LLM labs yourself (`debug_sql`, blind command injection, indirect injection) |
 | **Step 4** | **LLM × Cloud Practical Path** | [[LLM Services and Cloud Attack Paths - Practical Assessment Checklist\|LLM Services and Cloud Attack Paths — Practical Assessment Checklist]] | Trace the full attack graph from web (W1~W12) through RAG, agents, and MCP to cloud IAM and logs (A~H) | Non-destructive verification with `CANARY-*` strings and mock tools (`audit_test`) on dedicated test accounts |
@@ -42,7 +42,7 @@ flowchart LR
 **💡 One-line analogy**: Because every modern cloud and AI service ultimately **runs on the roads of web and API, you must first see through the traffic lights and lane structure of those roads (web vulnerabilities)** before you can assess the AI tanks running on top of them.
 
 ### Key Study Documents
-- [[웹 취약점 진단 기법 입문 — XXE, SSRF부터 SQLi, XSS까지|Web Vulnerability Assessment Intro — From XXE and SSRF to SQLi and XSS]]
+- [[Web Vulnerability Assessment Intro - From XXE and SSRF to SQLi and XSS|Web Vulnerability Assessment Intro — From XXE and SSRF to SQLi and XSS]]
   - **Key points**: Covers the principles of the most frequently occurring basic injection and request tampering — XML External Entity (XXE), Server-Side Request Forgery (SSRF), SQL injection, and Cross-Site Scripting (XSS).
 - [[웹 취약점 진단 심화 — 실무에서 보는 기법들|Web Vulnerability Assessment Advanced — Techniques Seen in Practice]]
   - **Key points**: Covers real-world file processing pipelines that don't end with one-shot payloads, cache poisoning, authorization bypass (IDOR/BOLA), and state transition errors.

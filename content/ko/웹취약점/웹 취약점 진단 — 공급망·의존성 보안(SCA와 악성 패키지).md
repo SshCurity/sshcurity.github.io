@@ -56,7 +56,7 @@ flowchart TD
 - 직접 의존성뿐 아니라 **전이 의존성, 빌드 플러그인, 코드 생성기**를 모두 목록화해 파악하고 있는가?
 - 패키지별 이름·정확한 버전·출처 레지스트리 URL·무결성 해시(Integrity Hash)·게시자를 기록하는가?
 - 알려진 버전 취약점(CVE) 대응 절차와 **악성·변조 의심 패키지 발견 시의 침해사고 대응 절차**를 분리해 운영하고 있는가?
-- 참고: [CISA — Secure Software Development Framework](https://www.cisa.gov/resources-tools/resources/secure-software-development-framework-ssdf), [NIST SP 800-218 — Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final)
+- 참고: [NIST — SSDF Project](https://csrc.nist.gov/projects/ssdf), [NIST SP 800-218 — Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final)
 
 ---
 
@@ -84,7 +84,6 @@ flowchart TD
 ```ini
 # ✅ 안전한 .npmrc 설정 예시: 사내 스코프(@company)를 내부 레지스트리로 엄격히 고정
 @company:registry=https://npm.internal.company.com/
-always-auth=true
 
 # ❌ 위험한 pip 실행 방식 (--extra-index-url은 공개 PyPI와 내부 인덱스를 모두 뒤져 높은 버전을 선택함)
 # pip install --extra-index-url https://pypi.internal.company.com/ company-auth-utils
@@ -161,17 +160,17 @@ always-auth=true
 ### 핵심 원리
 1. **재현 가능한 빌드(Reproducible Builds) 강제**:
    - 방어의 목표는 무조건 "항상 최신 버전 설치"가 아니라, **검토가 끝난 구성요소를 언제 어디서든 똑같은 출처와 똑같은 해시 내용으로 재현해 설치하는 것**입니다.
-   - CI/CD에서는 Lockfile을 무시하거나 즉석에서 갱신하는 명령 대신, Lockfile과 해시 불일치 시 즉시 빌드를 실패시키는 결정론적 설치 명령(`npm ci`, `uv sync --frozen`, `pip install --require-hashes`)만 허용합니다.
+   - CI/CD에서는 Lockfile을 무시하거나 즉석에서 갱신하는 명령 대신, Lockfile과 해시 불일치 시 즉시 빌드를 실패시키는 결정론적 설치 명령(`npm ci`, `uv sync --locked`, `pip install --require-hashes`)만 허용합니다.
 2. **악성 패키지 유입 사고 발생 시 4대 사후 조치**:
    - 패키지 캐시는 빌드 속도를 높이지만 한 번 오염된 아티팩트를 계속 재사용하게 만듭니다.
    - 악성 패키지 설치가 확인되면 단순히 `package.json`에서 해당 줄만 지우고 끝내서는 안 되며 반드시 ① **CI/로컬 패키지 캐시 전면 폐기**, ② **빌드 시점에 노출 가능했던 모든 자격증명·토큰 회전(Rotate)**, ③ **오염 기간에 생성된 컨테이너 이미지·정적 번들 전량 폐기 및 클린 환경 재빌드·재배포**, ④ **개발자 단말 및 러너 침해 조사**를 수행해야 합니다.
 
 ### 체크 포인트
-- CI/CD 파이프라인에서 Lockfile과 무결성 해시 검증을 우회하는 설치 옵션을 금지하고 결정론적 설치(`npm ci`, `--frozen` 등)를 강제하는가?
+- CI/CD 파이프라인에서 Lockfile과 무결성 해시 검증을 우회하는 설치 옵션을 금지하고 결정론적 설치(`npm ci`, `--locked` 등)를 강제하는가?
 - 사내 프록시 레지스트리가 검증·허용된 업스트림과 패키지·버전만 중계하도록 통제하는가?
 - 빌드 러너의 외부 네트워크(Egress) 목적지, 시크릿 접근, 클라우드 IAM 권한을 작업 스텝별 최소 범위로 분리했는가?
 - 악성 패키지 사고 발생 시 **캐시 폐기 → 자격증명 전면 회전 → 전체 산출물 클린 재빌드**로 이어지는 플레이북이 준비되어 있는가?
-- 참고: [NIST SP 800-218 — Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final), [npm Docs — About package provenance](https://docs.npmjs.com/generating-provenance-statements), [CISA — Secure Software Development Framework](https://www.cisa.gov/resources-tools/resources/secure-software-development-framework-ssdf)
+- 참고: [NIST SP 800-218 — Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final), [npm Docs — About package provenance](https://docs.npmjs.com/generating-provenance-statements), [NIST — SSDF Project](https://csrc.nist.gov/projects/ssdf)
 
 ---
 

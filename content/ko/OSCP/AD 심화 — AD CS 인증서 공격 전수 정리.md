@@ -33,7 +33,7 @@ tags:
 >   놓치기 쉬워 **certipy find --vulnerable**로 전수 조사해야 합니다.
 > - **근본 조치**: **템플릿의 입력 통제(Enrollee Supplies Subject 끄기, Manager
 >   Approval, 요청 서명) + EDITF·Web Enrollment·EPA 하드닝 + KB5014754 강한
->   매핑 강제(`CertificateMappingMethods=0x1F`, `StrongCertificateBindingEnforcement=2`)**.
+>   매핑 유지(`CertificateMappingMethods=0x18`, 2025년 9월 업데이트 이후 KDC는 Full Enforcement 고정)**.
 
 [[AD 심화 — 강제 인증과 릴레이의 이해와 방어|강제 인증·릴레이]] 글에서
 "HTTP → AD CS Web Enrollment" 경로(ESC8)를 짧게 다뤘습니다. 이 글은 그
@@ -60,8 +60,8 @@ ESC8을 포함해 **ESC1~ESC15 전체**와 Shadow Credentials·PKINIT·UnPAC-the
 | **ESC6** | CA `EDITF_ATTRIBUTESUBJECTALTNAME2` 플래그 ON | 어떤 템플릿이든 SAN을 요청 속성으로 주입 | EDITF 비활성, 5014754 적용 |
 | **ESC7** | CA에 **ManageCA** 또는 **ManageCertificates** ACE | 플래그 토글, 실패 요청 재승인, 자기 발급 승인 | CA 역할 분리, ACL 하드닝 |
 | **ESC8** | Web Enrollment 활성 + EPA 미적용 → NTLM 릴레이 | 피해 머신·사용자 이름의 인증서 | Web Enrollment 제거, EPA = Required |
-| **ESC9** | 대상 템플릿에 **`msDS-AltSecIdentities`/security extension 미포함** 설정 + 약한 매핑 호환 모드 | UPN 변경 → 다른 계정으로 로그인 | KB5014754 강한 매핑 강제 |
-| **ESC10** | DC의 **약한 인증서 매핑 호환**(`CertificateMappingMethods`에 UPN·이메일) | UPN 조작으로 대상 사용자 가장 | `CertificateMappingMethods`에서 약한 매핑 비트 제거 |
+| **ESC9** | 대상 템플릿에 **security extension 미포함(`CT_FLAG_NO_SECURITY_EXTENSION`)** 설정 + 약한 매핑 호환 모드 | UPN 변경 → 다른 계정으로 로그인 | KB5014754 강한 매핑 강제 |
+| **ESC10** | DC의 **약한 인증서 매핑 호환**(`CertificateMappingMethods`에 UPN 등 약한 매핑 비트) | UPN 조작으로 대상 사용자 가장 | `CertificateMappingMethods`에서 약한 매핑 비트 제거 |
 | **ESC11** | ICPR RPC 엔드포인트가 **EPA 없이** NTLM 허용 | RPC 릴레이로 Web Enrollment 없이 발급 | `IF_ENFORCEENCRYPTICERTREQUEST` 플래그 ON |
 | **ESC13** | 템플릿의 **Issuance Policy OID**가 보안 그룹에 링크 | 등록 가능한 사용자가 **그 그룹의 권한**을 보유한 것처럼 인증 | OID→그룹 링크 검토, 최소 권한 그룹만 연결 |
 | **ESC14** | 대상 객체의 `altSecurityIdentities`에 **쓰기** + 약한 매핑 | 임의 인증서를 특정 사용자에 매핑 | `altSecurityIdentities` 쓰기 ACE 최소화, 강한 매핑 |
@@ -362,8 +362,8 @@ ESC1~ESC8이 **발급 단계**의 문제였다면, ESC9~ESC15는 주로 **인증
 ### 3.2 ESC10 — 약한 매핑 호환 모드
 
 **원리**: DC 레지스트리
-`HKLM\System\CurrentControlSet\Services\Kdc\CertificateMappingMethods`가
-**약한 매핑(UPN=0x4, Email=0x8, Subject=0x10)**을 허용하면 security extension
+`HKLM\System\CurrentControlSet\Control\SecurityProviders\Schannel\CertificateMappingMethods`가
+**약한 매핑(Subject/Issuer=0x1, Issuer=0x2, UPN=0x4)**을 허용하면 security extension
 없이도 매핑됩니다. **ESC9와 달리 템플릿이 아니라 DC 설정 문제**입니다.
 `StrongCertificateBindingEnforcement = 0`(비활성)과 조합되면 공격이 쉽습니다.
 
@@ -371,8 +371,10 @@ ESC1~ESC8이 **발급 단계**의 문제였다면, ESC9~ESC15는 주로 **인증
 
 ```powershell
 # DC에서
+Get-ItemProperty 'HKLM:\System\CurrentControlSet\Control\SecurityProviders\Schannel' |
+  Select CertificateMappingMethods
 Get-ItemProperty 'HKLM:\System\CurrentControlSet\Services\Kdc' |
-  Select CertificateMappingMethods, StrongCertificateBindingEnforcement
+  Select StrongCertificateBindingEnforcement
 ```
 
 ### 3.3 ESC11 — ICPR RPC 릴레이
@@ -493,7 +495,8 @@ certipy auth -pfx victim.pfx -dc-ip 10.0.0.10
   **피해 객체의 `objectSID`를 알고**, 템플릿이 `CT_FLAG_NO_SECURITY_EXTENSION`
   이거나 CA가 그 확장을 제거할 수 있을 때만 성립합니다.
 - 완전 비활성(0)은 금지, 호환 모드(1)는 **감사·마이그레이션용 임시**로만,
-  강한 모드(2)를 목표로 삼으세요.
+  강한 모드(2)를 목표로 삼으세요. 2025년 9월 보안
+  업데이트부터는 이 레지스트리 키가 지원되지 않고 강한 모드만 적용됩니다.
 
 - 출처: [Elad Shamir — Shadow Credentials 원 논문](https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ec), [dirkjanm — PKINIT · UnPAC-the-hash](https://dirkjanm.io/getting-in-the-zone-dumping-active-directory-dns-with-adidnsdump/), [Microsoft — KB5014754](https://support.microsoft.com/kb/5014754)
 
@@ -501,7 +504,7 @@ certipy auth -pfx victim.pfx -dc-ip 10.0.0.10
 
 ## 5. 자주 나는 오류 표
 
-오너가 HTB "Escape" 류 머신에서 자주 겪은 실수를 중심으로 정리합니다.
+HTB "Escape" 류 머신에서 자주 겪는 실수를 중심으로 정리합니다.
 
 | 증상 | 원인 | 대응 |
 |---|---|---|
@@ -544,15 +547,15 @@ certipy auth -pfx victim.pfx -dc-ip 10.0.0.10
 ### 6.3 DC(KDC) 레벨 — KB5014754
 
 ```powershell
-# DC에서 강한 매핑 강제 (2 = Full enforcement)
+# DC에서 강한 매핑 강제 (2 = Full enforcement, 2025년 9월 업데이트 전까지만 의미 있음)
 Set-ItemProperty 'HKLM:\System\CurrentControlSet\Services\Kdc' `
   -Name StrongCertificateBindingEnforcement -Value 2 -Type DWord
 
-# 약한 매핑 비트 제거 (강한 매핑만 허용)
-Set-ItemProperty 'HKLM:\System\CurrentControlSet\Services\Kdc' `
+# Schannel 약한 매핑 비트 제거 (강한 매핑만 허용)
+Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\SecurityProviders\Schannel' `
   -Name CertificateMappingMethods -Value 0x18 -Type DWord
-# 0x18 = 0x10 (Subject) 끄고 0x20 (Issuer+Serial), 0x40 (SKI), 0x80 (SHA1) 유지한 예시
-# 조직 상황별로 재검토 필요 — 공식 가이드 확인
+# 0x18 = 0x8 (S4U2Self) + 0x10 (S4U2Self explicit), 현재 기본값
+# 약한 비트: 0x1 (Subject/Issuer), 0x2 (Issuer), 0x4 (UPN) — 공식 가이드(KB5014754) 확인
 ```
 
 **주의**: 호환 모드(1)에서 바로 Full(2)로 가지 말고, `CompatibilityMode`에서

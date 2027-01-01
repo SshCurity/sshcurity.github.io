@@ -338,7 +338,7 @@ Schema Admins 쓰기)을 얻으면 트러스트와 무관하게 상대 포레스
 |---|---|
 | intra-forest | **보안 경계는 포레스트 전체**임을 수용 — Tier-0 계정과 자식 도메인 관리자 사이의 신뢰 경계를 강화(관리 전용 포레스트 Red Forest/ESAE) |
 | forest trust | **SID 필터링 강제**(`netdom trust /EnableSidHistory:no`), 선택적 인증 적용(`/SelectiveAuth:yes`) |
-| 트러스트 키 | 트러스트 **주기적 재생성** (관리 도구 또는 PowerShell `Reset-ADTrust`) |
+| 트러스트 키 | 트러스트 비밀 **주기적 재설정** (`netdom trust <트러스팅 도메인> /domain:<트러스티드 도메인> /reset` 등 관리 도구) |
 | 감사 | `Set-ADDomain`·`Set-ADForest`·`netdom trust` 변경 감사, 신규 트러스트 생성 알림 |
 | krbtgt | **2회 리셋**을 자동화(Microsoft [krbtgt reset script](https://aka.ms/krbtgt)), 자식·부모 모두 |
 

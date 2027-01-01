@@ -59,7 +59,7 @@ flowchart TD
 - 서버가 핸드셰이크 요청의 `Origin` 헤더를 **스킴·호스트·포트가 정확히 일치하는 Allowlist**로 검증하는가?
 - 일반 HTTP용 CORS 설정(`Access-Control-Allow-Origin`)만으로 WebSocket까지 보호된다고 잘못 가정하고 있지 않은가?
 - 운영 환경 연결이 `wss://` 암호화를 사용하고, 이와 별개로 사용자 인증·메시지 인가를 수행하는가?
-- 참고: [OWASP WSTG — Testing WebSockets](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets), [MDN — WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket), [RFC 6455 — The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)
+- 참고: [OWASP WSTG — Testing WebSockets](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets/), [MDN — WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket), [RFC 6455 — The WebSocket Protocol](https://www.rfc-editor.org/rfc/rfc6455)
 
 ---
 
@@ -96,7 +96,7 @@ sequenceDiagram
 - 로그인된 브라우저에서 비신뢰 `Origin`(`https://evil.com` 및 비인가 서브도메인)으로 핸드셰이크를 시도했을 때 서버가 즉시 거부(`403`)하는가?
 - 쿠키의 `SameSite` 설정에만 의존하지 않고 서버가 `Origin` Allowlist와 **짧은 수명의 1회성 연결 티켓**을 검증하는가?
 - URL 쿼리스트링이나 프록시 로그에 재사용 가능한 장기 Bearer 토큰이 평문으로 남지 않는가?
-- 참고: [OWASP WSTG — Testing WebSockets](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets), [OWASP — WebSocket Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html), [MDN — SameSite cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value)
+- 참고: [OWASP WSTG — Testing WebSockets](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets/), [OWASP — WebSocket Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html), [MDN — SameSite cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value)
 
 ---
 
@@ -185,7 +185,7 @@ sequenceDiagram
 - 핸드셰이크 이후의 **메시지 액션 유형·인가 실패·속도 및 크기 제한 초과**가 애플리케이션 감사 로그로 추적 가능한가?
 - 연결 티켓/토큰, 쿠키, 개인 메시지 본문 원문을 로그에서 마스킹하거나 제외하는가?
 - 부정 테스트 수행 뒤 객체·구독 상태·서버 데이터가 실제로 변경되지 않았음을 확인했는가?
-- 참고: [OWASP WSTG — Testing WebSockets](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets), [OWASP — Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- 참고: [OWASP WSTG — Testing WebSockets](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/11-Client-side_Testing/10-Testing_WebSockets/), [OWASP — Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 
 ---
 

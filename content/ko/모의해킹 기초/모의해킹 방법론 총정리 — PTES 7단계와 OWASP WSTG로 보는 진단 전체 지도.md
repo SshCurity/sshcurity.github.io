@@ -117,7 +117,7 @@ flowchart TD
 - 테스트 계획서와 결과 보고서에 **사용한 WSTG 버전(`v4.2 stable` vs `latest`)을 명시**하고 항목 수를 그 기준에 맞춰 기록했는가?
 - 취약점 후보 식별(4단계)과 실제 영향 입증(5단계)을 분리하고, 검증 강도가 **RoE의 안전 한도(비파괴 원칙)를 넘지 않게 제한**했는가?
 - Post-Exploitation(6단계)에서 무분별한 내부 장악 대신 **접근 가능 범위·민감 데이터 노출 여부·로그 탐지 흔적을 필요한 최소한으로만 확인**했는가?
-- 참고: [OWASP WSTG stable v4.2 — 11개 카테고리](https://wstg.owasp.org/stable/4-Web_Application_Security_Testing/), [OWASP WSTG latest — API Testing 포함 12개 카테고리](https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/00-Introduction_and_Objectives/), [PTES — Vulnerability Analysis](http://www.pentest-standard.org/index.php/Vulnerability_Analysis)
+- 참고: [OWASP WSTG stable v4.2 — 11개 카테고리](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/), [OWASP WSTG latest — API Testing 포함 12개 카테고리](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/00-Introduction_and_Objectives/), [PTES — Vulnerability Analysis](http://www.pentest-standard.org/index.php/Vulnerability_Analysis)
 
 ---
 

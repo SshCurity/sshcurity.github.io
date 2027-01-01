@@ -61,7 +61,7 @@ Java.perform(() => {
 });
 
 // 2. Native (C/C++ 또는 Strip된 Swift) 주소/심볼 후킹 예시
-const targetAddr = Module.findExportByName("libnative-lib.so", "Java_com_example_app_RootCheck_isRooted");
+const targetAddr = Process.findModuleByName("libnative-lib.so")?.findExportByName("Java_com_example_app_RootCheck_isRooted");
 if (targetAddr) {
   Interceptor.attach(targetAddr, {
     onEnter(args) {

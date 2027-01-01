@@ -55,7 +55,7 @@ impacket-getTGT "<domain>/<user>:<user>" -dc-ip <target>
 export KRB5CCNAME="$PWD/<user>.ccache"
 
 # 2. 발급된 티켓으로 패스워드 재입력 없이(-k -no-pass) SMB 공유 열거
-imacket-smbclient -k -no-pass "<domain>/<user>@<target>"
+impacket-smbclient -k -no-pass "<domain>/<user>@<target>"
 ```
 
 발판이 생기면 가장 먼저 공유 폴더를 돌며 서비스 계정 이름의 단서(문서, 스크립트, 설정 파일)를 찾습니다.

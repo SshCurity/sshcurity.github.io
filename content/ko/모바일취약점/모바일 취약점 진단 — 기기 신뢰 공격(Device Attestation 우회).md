@@ -59,7 +59,7 @@ sequenceDiagram
 - 앱이 서버로 보내는 값이 자체 불리언(`isRooted: false`)인지 공급자 서명 토큰·assertion인지 구분한다.
 - 서버가 실제로 검사하는 verdict 이름과 거부·제한 정책을 문서화한다.
 - 미지원 기기·오프라인·공급자 장애 시 폴백(Fallback) 정책이 무조건 허용(`Fail-Open`)인지 확인한다.
-- 참고: [Play Integrity Overview](https://developer.android.com/google/play/integrity/overview), [Apple - Establishing Your App's Integrity](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity), [OWASP MASVS-RESILIENCE](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE/)
+- 참고: [Play Integrity Overview](https://developer.android.com/google/play/integrity/overview), [Apple - Establishing Your App's Integrity](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity), [OWASP MASVS-RESILIENCE](https://mas.owasp.org/MASVS/11-MASVS-RESILIENCE/)
 
 ---
 
@@ -80,7 +80,7 @@ sequenceDiagram
 - `MagiskHide`, `DenyList`, `Zygisk`, 제3자 모듈(`Shamiko`), 커널 기반 도구(`KernelSU`)를 버전과 역할별로 정확히 구분한다.
 - 로컬 탐지 실패가 민감 API의 서버 허용으로 곧바로 이어지는지 확인한다.
 - 탐지 우회 시험은 승인된 기기에서만 수행하고 운영 환경에 우회 모듈 배포를 피한다.
-- 참고: [Magisk Changelog](https://github.com/topjohnwu/Magisk/blob/master/docs/changes.md), [Magisk Documentation](https://topjohnwu.github.io/Magisk/), [OWASP MASTG - Android Reverse Engineering](https://mas.owasp.org/MASTG/knowledge/android/MASVS-RESILIENCE/)
+- 참고: [Magisk Changelog](https://github.com/topjohnwu/Magisk/blob/master/docs/changes.md), [Magisk Documentation](https://topjohnwu.github.io/Magisk/), [OWASP MASTG - Android Reverse Engineering](https://mas.owasp.org/MASTG/0x05j-Testing-Resiliency-Against-Reverse-Engineering/)
 
 ---
 
@@ -156,7 +156,7 @@ sequenceDiagram
 - 정상 기기에서 발급받은 유효 증명을 다른 사용자·다른 요청 바디·다른 엔드포인트에 붙여 재생해 본다.
 - 정상 앱 프로세스에서 대량 요청 서명을 유도할 때 서버 측 속도 제한(Rate Limit)과 이상 행위 탐지가 작동하는지 확인한다.
 - 증명 실패 시 무조건 허용되는 `Fail-Open` 경로와 레거시 API 버전을 찾는다.
-- 참고: [Play Integrity - Security Considerations](https://developer.android.com/google/play/integrity/overview#security-considerations), [OWASP MASVS-RESILIENCE](https://mas.owasp.org/MASVS/controls/MASVS-RESILIENCE/), [CWE-345](https://cwe.mitre.org/data/definitions/345.html)
+- 참고: [Play Integrity - Security Considerations](https://developer.android.com/google/play/integrity/overview#security-considerations), [OWASP MASVS-RESILIENCE](https://mas.owasp.org/MASVS/11-MASVS-RESILIENCE/), [CWE-345](https://cwe.mitre.org/data/definitions/345.html)
 
 ---
 

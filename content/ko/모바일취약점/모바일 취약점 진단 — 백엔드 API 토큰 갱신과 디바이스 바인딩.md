@@ -51,7 +51,7 @@ flowchart TD
 - Access Token과 Refresh Token의 실제 만료 시간을 각각 기록한다.
 - 토큰 갱신 요청에 필요한 토큰·클라이언트 식별자·기기 값의 조합을 하나씩 제거하며 서버 반응을 확인한다.
 - 동일 계정의 다른 기기(또는 프록시 Repeater)에서 기존 Refresh Token이 그대로 통하는지 확인한다.
-- 참고: [RFC 6749 - OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749.html), [RFC 9700 - OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html), [OWASP MASVS-AUTH](https://mas.owasp.org/MASVS/controls/MASVS-AUTH/)
+- 참고: [RFC 6749 - OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749.html), [RFC 9700 - OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html), [OWASP MASVS-AUTH](https://mas.owasp.org/MASVS/07-MASVS-AUTH/)
 
 ---
 
@@ -159,9 +159,10 @@ X-Device-UUID: 550e8400-e29b-41d4-a716-446655440000
 {"to":"attacker","amount":1000000}
 
 # ✅ 안전한 하드웨어 키 서명 결속 방식 (메서드·경로·바디 해시·nonce를 개인키로 서명)
+# 표준 DPoP(RFC 9449)는 본문을 서명하지 않으므로 본문 해시는 별도 클레임으로 추가해야 함
 POST /api/v1/transfer HTTP/1.1
 Authorization: DPoP eyJhbGciOi...
-DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7...}}.<서명: htm=POST, htu=/api/v1/transfer, ath=..., nonce=srv_nonce_991, iat=...>
+DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7...}}.<서명: htm=POST, htu=/api/v1/transfer, ath=..., body_hash=..., nonce=srv_nonce_991, iat=...>
 ```
 
 ### 체크 포인트

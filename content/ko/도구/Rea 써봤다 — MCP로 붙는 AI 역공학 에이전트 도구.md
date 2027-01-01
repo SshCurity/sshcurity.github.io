@@ -120,7 +120,7 @@ appliedActions: []
 ...
 registrations[6]:
   - client: antigravity
-    config_path: "C:\\Users\\yong\\.gemini\\config\\mcp_config.json"
+    config_path: "C:\\Users\\<user>\\.gemini\\config\\mcp_config.json"
     command: []
 ```
 - `--dry-run`이고 `--client`도 지정하지 않았으므로 실제 설정 파일은 전혀 건드리지 않으면서(`plannedActions: []`), 현재 시스템에 설치된 agentic CLI(여기선 `antigravity`/`agy`)의 설정 파일 경로(`%USERPROFILE%\.gemini\config\mcp_config.json`)를 정확히 탐지해 보여주었습니다.

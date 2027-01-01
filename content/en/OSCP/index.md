@@ -1,9 +1,9 @@
 ---
-title: "OSCP / Offensive Security (translation in progress)"
+title: "OSCP / Offensive Security"
 ---
 
 > [!note] Translation status
-> This track is partially translated. The articles under "Published (English)" are available in English; the links in the translation backlog still open the Korean original.
+> All articles in this track are available in English.
 
 ## Published (English)
 
@@ -13,12 +13,9 @@ title: "OSCP / Offensive Security (translation in progress)"
 - [[Writing OSCP Reports with SysReptor - Installation and Template Setup|Writing OSCP Reports with SysReptor — Installation and Template Setup]]
 - [[AD Architecture Basics Before the Attack Chain - Kerberos, NTLM, DACL-ACE, GPO-SYSVOL and Domain Trusts|AD Architecture Basics Before the Attack Chain — Kerberos, NTLM, DACL/ACE, GPO/SYSVOL, and Domain Trusts]]
 - [[Windows AD Penetration - Three Credential Pivoting and Privilege Escalation Techniques|Windows AD Penetration — Three Credential Pivoting and Privilege Escalation Techniques]]
-
-## Translation backlog
-
-- [ ] [[AD 심화 — ACL 권한 체인과 DCSync 완성]]
-- [ ] [[AD 심화 — AD CS 인증서 공격 전수 정리]]
-- [ ] [[AD 심화 — Kerberos 티켓 위조와 위임 공격 완성]]
-- [ ] [[AD 심화 — 강제 인증과 릴레이의 이해와 방어]]
-- [ ] [[AD 심화 — 내부 서버 공격(SCCM·MSSQL·WSUS·Exchange)]]
-- [ ] [[AD 심화 — 하이브리드와 트러스트(Entra ID·포레스트·Linux 통합)]]
+- [[Advanced AD - A Complete Guide to ACL Privilege Chains and DCSync|Advanced AD — A Complete Guide to ACL Privilege Chains and DCSync]]
+- [[Advanced AD - A Complete Guide to AD CS Certificate Attacks|Advanced AD — A Complete Guide to AD CS Certificate Attacks]]
+- [[Advanced AD - A Complete Guide to Kerberos Ticket Forgery and Delegation Attacks|Advanced AD — A Complete Guide to Kerberos Ticket Forgery and Delegation Attacks]]
+- [[Advanced AD - Understanding and Defending Against Forced Authentication and Relay|Advanced AD — Understanding and Defending Against Forced Authentication and Relay]]
+- [[Advanced AD - Attacking Internal Servers (SCCM, MSSQL, WSUS and Exchange)|Advanced AD — Attacking Internal Servers (SCCM, MSSQL, WSUS, and Exchange)]]
+- [[Advanced AD - Hybrid and Trusts (Entra ID, Forests and Linux Integration)|Advanced AD — Hybrid and Trusts (Entra ID, Forests, and Linux Integration)]]

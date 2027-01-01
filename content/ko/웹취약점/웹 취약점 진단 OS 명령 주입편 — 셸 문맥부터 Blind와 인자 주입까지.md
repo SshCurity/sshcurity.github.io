@@ -49,7 +49,7 @@ subprocess.run(["ping", "-c", "1", host], shell=False, check=False)
 ### 따라하기 — PortSwigger `OS command injection, simple case`
 
 - 랩: [OS command injection, simple case](https://portswigger.net/web-security/os-command-injection/lab-simple)
-- Burp에서 재고 확인 요청을 Repeater로 보낸 뒤 `storeID=1|whoami`로 바꿉니다.
+- Burp에서 재고 확인 요청을 Repeater로 보낸 뒤 `storeId=1|whoami`로 바꿉니다.
 
 ```http
 POST /product/stock HTTP/2
@@ -118,7 +118,7 @@ def ping_once(raw_host: str) -> subprocess.CompletedProcess[str]:
 ### 따라하기 A — PortSwigger `Blind OS command injection with time delays`
 
 - 랩: [Blind OS command injection with time delays](https://portswigger.net/web-security/os-command-injection/lab-blind-time-delays)
-- 피드백 요청의 `email`을 `x%26+ping+-c+10+127.0.0.1+%26`로 바꿉니다.
+- 피드백 요청의 `email`을 `x%7C%7Cping+-c+10+127.0.0.1%7C%7C`로 바꿉니다.
 - 같은 요청을 원래 값과 교대로 3회씩 보내 약 10초의 안정적인 차이가 나는지 확인합니다.
 
 성공 기준은 한 번 느린 것이 아니라 **대조군은 즉시, 시험군은 반복해서 지정한 시간만큼 지연**되는 것입니다. 큐 대기, GC, 네트워크 변동은 무작위로 흔들리므로 고정 지연과 구분합니다.

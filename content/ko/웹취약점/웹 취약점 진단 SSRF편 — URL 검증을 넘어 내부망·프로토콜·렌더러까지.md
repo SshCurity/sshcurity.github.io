@@ -32,7 +32,7 @@ tags:
 
 ## 공통 localhost Docker 실습 앱
 
-3~7절은 아래 앱을 함께 사용합니다. 취약 동작을 의도적으로 넣었으므로 포트는 반드시 루프백에만 공개합니다.
+2~5절은 아래 앱을 함께 사용합니다. 취약 동작을 의도적으로 넣었으므로 포트는 반드시 루프백에만 공개합니다.
 
 `docker-compose.yml`:
 
@@ -278,7 +278,7 @@ Referer: http://BURP-COLLABORATOR-SUBDOMAIN/
 
 ### 따라하기
 
-PortSwigger의 [Lab: SSRF with blacklist-based input filter](https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter)에서 `127.0.0.1` 차단을 `127.1`로 우회하고, [Lab: SSRF with filter bypass via open redirection vulnerability](https://portswigger.net/web-security/ssrf/lab-ssrf-filter-bypass-via-open-redirection)에서 허용된 앱의 `nextProduct` 리다이렉트를 내부 관리 URL로 향하게 합니다.
+PortSwigger의 [Lab: SSRF with blacklist-based input filter](https://portswigger.net/web-security/ssrf/lab-ssrf-with-blacklist-filter)에서 `127.0.0.1` 차단을 `127.1`로, `admin` 차단을 `%2561dmin`(`a`의 이중 URL 인코딩)으로 우회하고, [Lab: SSRF with filter bypass via open redirection vulnerability](https://portswigger.net/web-security/ssrf/lab-ssrf-filter-bypass-via-open-redirection)에서 허용된 앱의 `nextProduct` 리다이렉트를 내부 관리 URL로 향하게 합니다.
 
 공통 Docker 앱에서는 다음을 실행합니다.
 
@@ -423,7 +423,7 @@ curl -sG 'http://127.0.0.1:5000/probe' \
 
 목적지와 포트 allowlist, 짧고 동일한 오류 응답, 연결 시간 상한을 적용하되 **오류 통일만으로 SSRF를 해결했다고 보지 않습니다**. 송신 방화벽이 핵심입니다. 한 작업이 짧은 시간에 다수 포트·사설 주소를 순회하면 경보하고, 요청 URL과 연결 결과를 작업 ID로 묶습니다.
 
-- 출처: [PortSwigger — SSRF attacks against back-end systems](https://portswigger.net/web-security/ssrf#ssrf-attacks-against-other-back-end-systems), [OWASP WSTG — Testing for SSRF](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/19-Testing_for_Server-Side_Request_Forgery)
+- 출처: [PortSwigger — SSRF attacks against back-end systems](https://portswigger.net/web-security/ssrf#ssrf-attacks-against-other-back-end-systems), [OWASP WSTG — Testing for SSRF](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/19-Testing_for_Server-Side_Request_Forgery/)
 
 ---
 

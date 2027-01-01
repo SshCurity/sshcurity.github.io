@@ -122,7 +122,7 @@ Gifts' AND '1'='2'-- -
 탐지 측에서는 단일 따옴표보다 **같은 세션에서 참/거짓 요청이 짝으로 반복되는
 패턴**, SQL 오류 급증, 동일 파라미터의 길이·연산자 변화를 함께 봅니다.
 
-- 출처: [PortSwigger SQL injection](https://portswigger.net/web-security/sql-injection), [PortSwigger SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet), [OWASP WSTG — Testing for SQL Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection)
+- 출처: [PortSwigger SQL injection](https://portswigger.net/web-security/sql-injection), [PortSwigger SQL injection cheat sheet](https://portswigger.net/web-security/sql-injection/cheat-sheet), [OWASP WSTG — Testing for SQL Injection](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection/)
 
 ---
 

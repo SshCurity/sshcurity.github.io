@@ -223,7 +223,7 @@ override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error
 - 딥링크/Intent로 전달받은 URL 문자열이 `loadUrl`에 들어가기 전에 허용 스킴(`https`만) 및 허용 호스트 화이트리스트 검증을 거치는지 확인한다.
 - `shouldOverrideUrlLoading`에서 이후 발생하는 리다이렉트·네비게이션마다 동일한 검증을 반복하는지 확인한다.
 - `file://`나 `javascript:` 스킴이 전달값으로 허용되는지 테스트한다.
-- 참고: [Android Developers — Verify Android App Links](https://developer.android.com/training/app-links/verify-android-app-links), [OWASP MASTG — Testing Deep Links](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0014/)
+- 참고: [Android Developers — Verify Android App Links](https://developer.android.com/training/app-links/verify-applinks), [OWASP MASTG — Testing Deep Links](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0028/)
 
 ---
 

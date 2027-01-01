@@ -80,7 +80,7 @@ sequenceDiagram
 - **체크 포인트**:
   - 프런트엔드 코드 내 `addEventListener("message", ...)` 검색 후 `event.origin === "https://trusted.example.com"` 엄격 비교 유무와 `event.data`가 흘러가는 싱크 확인
   - `postMessage(data, "*")` 호출부에서 민감 데이터를 다루는지 확인
-- **참고**: [PortSwigger — DOM-based vulnerabilities: postMessage](https://portswigger.net/web-security/dom-based/web-messages)
+- **참고**: [PortSwigger — DOM-based vulnerabilities: postMessage](https://portswigger.net/web-security/dom-based/controlling-the-web-message-source)
 
 ---
 
@@ -106,7 +106,7 @@ sequenceDiagram
 - **3대 쿠키 보안 속성과 실제 공격 성립 조건**:
   1. **`HttpOnly` 누락 → XSS 피해 증폭**: `HttpOnly`가 빠졌다고 저절로 쿠키가 새어나가진 않지만, 같은 도메인에 XSS나 `postMessage` 결함이 하나라도 터지는 순간 공격자 스크립트가 `document.cookie`로 세션 쿠키를 통째로 훔쳐갈 수 있습니다.
   2. **`Secure` 누락 (`SameSite=None` 결합 포함)**: `Secure`가 없으면 사용자가 평문 `http://` 요청을 보낼 때 네트워크상에 쿠키가 평문으로 노출됩니다. 또한 최신 브라우저는 `SameSite=None`을 쓸 때 `Secure`가 없으면 쿠키 자체를 거부하지만, 비표준·구형 환경에서는 여전히 위험이 남습니다.
-  3. **`SameSite=Lax`의 맹점 (Top-level GET 상태 변경)**: 최신 브라우저의 기본값인 `SameSite=Lax`는 교차 사이트 `POST`/iframe 요청에는 쿠키를 안 붙이지만, **링크 클릭이나 `window.location` 이동 같은 최상위 `GET` 네비게이션에는 여전히 쿠키를 붙여서 보냅니다.** 따라서 서버가 상태 변경(탈퇴, 권한 부여, 설정 변경 등)을 `GET` 요청으로도 처리하고 CSRF 토큰이 없다면 `SameSite=Lax` 상태에서도 CSRF가 그대로 성립합니다!
+  3. **`SameSite=Lax`의 맹점 (Top-level GET 상태 변경)**: Chromium 계열 브라우저의 기본값인 `SameSite=Lax`는 교차 사이트 `POST`/iframe 요청에는 쿠키를 안 붙이지만, **링크 클릭이나 `window.location` 이동 같은 최상위 `GET` 네비게이션에는 여전히 쿠키를 붙여서 보냅니다.** 따라서 서버가 상태 변경(탈퇴, 권한 부여, 설정 변경 등)을 `GET` 요청으로도 처리하고 CSRF 토큰이 없다면 `SameSite=Lax` 상태에서도 CSRF가 그대로 성립합니다!
 - **체크 포인트**:
   - 로그인 후 발급되는 `Set-Cookie` 헤더에 `HttpOnly`, `Secure`, `SameSite`가 모두 적절히 설정되어 있는지
   - `POST` 요청을 `GET`으로 바꿨을 때도 서버가 상태 변경을 수행하는지(`SameSite=Lax` 우회 CSRF)
@@ -158,4 +158,4 @@ sequenceDiagram
   - 그 페이지 안에 외부 이미지, 광고/트래킹 스크립트가 로드되거나 사용자가 외부 링크를 클릭하는 순간, `Referer` 헤더에 전체 URL(토큰 포함)이 실려 제3자 서버 로그로 유출됩니다. *(참고: 페이지 안에 이미 로드된 서드파티 JS가 직접 `window.location.href`를 읽어 전송하는 것은 `Referrer-Policy`로도 막을 수 없으므로, 애초에 민감 토큰을 URL에 오래 남기지 않는 설계가 근본 해법입니다.)*
 - **체크 포인트**:
   - 비밀번호 재설정 화면·마법 링크 로그인 화면 등 URL 쿼리에 일회용 토큰이 있는 페이지에서 외부 리소스 로드 여부 및 `Referrer-Policy: no-referrer`(또는 `strict-origin`) 설정 여부 확인
-- **참고**: [OWASP — Referrer Policy](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#referrer), [web.dev — Referrer-Policy](https://web.dev/articles/referrer-best-practices)
+- **참고**: [MDN — Referrer-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy), [web.dev — Referrer-Policy](https://web.dev/articles/referrer-best-practices)

@@ -182,7 +182,7 @@ GET /oauth/authorize?response_type=code&client_id=mobile_app&redirect_uri=myapp:
 - 차단 오류가 클라이언트 UI에서만 발생하는지 인증 서버에서도 실제로 강제되는지 구분한다.
 - Authorization Code와 토큰 원문은 보고서에서 마스킹하고 거래 ID·시각·응답 코드로 증거를 남긴다.
 - 수정 후 다중 창, 앱 전환, 로그인 취소·재시도 상황에서도 거래 결합이 유지되는지 회귀 검증한다.
-- 참고: [OWASP MASVS-AUTH](https://mas.owasp.org/MASVS/controls/MASVS-AUTH/), [OAuth 2.0 Security BCP (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700.html)
+- 참고: [OWASP MASVS-AUTH](https://mas.owasp.org/MASVS/07-MASVS-AUTH/), [OAuth 2.0 Security BCP (RFC 9700)](https://www.rfc-editor.org/rfc/rfc9700.html)
 
 ---
 

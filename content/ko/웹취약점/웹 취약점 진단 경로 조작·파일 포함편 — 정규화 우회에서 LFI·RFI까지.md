@@ -211,7 +211,7 @@ try (InputStream input = Files.newInputStream(candidate)) {
 
 - [PortSwigger — Path traversal](https://portswigger.net/web-security/file-path-traversal)
 - [OWASP Path Traversal Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html)
-- [OWASP WSTG — Testing Directory Traversal File Include](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include)
+- [OWASP WSTG — Testing Directory Traversal File Include](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/01-Testing_Directory_Traversal_File_Include/)
 
 ## 2. 널바이트·강제 접두사·강제 확장자 우회
 
@@ -402,7 +402,7 @@ curl -sG 'http://127.0.0.1:8090/' \
 
 ### 출처
 
-- [OWASP WSTG — Testing for Local File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_File_Inclusion)
+- [OWASP WSTG — Testing for Local File Inclusion](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion/)
 - [Apache Log Files](https://httpd.apache.org/docs/current/logs.html)
 
 ## 7. `/proc/self/environ` — 실행 중 프로세스의 환경 읽기
@@ -470,7 +470,7 @@ curl -sG 'http://127.0.0.1:8090/' \
 ### 출처
 
 - [PHP Manual — `include`](https://www.php.net/manual/en/function.include.php)
-- [OWASP WSTG — Testing for Remote File Inclusion](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion)
+- [OWASP WSTG — Testing for Remote File Inclusion](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion/)
 
 ## 9. 파일 다운로드 기능 — 경로와 인가를 함께 본다
 

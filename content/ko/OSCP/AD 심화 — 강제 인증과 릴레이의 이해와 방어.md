@@ -304,7 +304,7 @@ impacket-ntlmrelayx -t http://<ca>/certsrv/certfnsh.asp --adcs --template Machin
 # DC01$ 이름의 유효 인증서 획득 → PKINIT → TGT → UnPAC-the-hash → DC 해시
 ```
 
-ESC8은 다음 글에서 더 깊게 다루지만, 이 글에서는 **HTTP CSRF 인증이 EPA 없이
+ESC8은 다음 글에서 더 깊게 다루지만, 이 글에서는 **HTTP Web Enrollment(certsrv)가 EPA 없이
 NTLM을 받아들인다**는 점만 기억하세요. 방어는 **Web Enrollment 제거** 또는
 **IIS 사이트별 EPA = Required** 설정입니다.
 
@@ -370,7 +370,7 @@ Microsoft Learn**을 기준으로 정리했습니다. 특히 Coercion 쪽은 패
 | 보호 | 적용 |
 |---|---|
 | **LLMNR 비활성** | GPO `Turn off multicast name resolution = Enabled` |
-| **NBT-NS 비활성** | NIC 설정 또는 `nbtstat -rr` 스크립트 배포, 레거시 앱 영향 선검증 |
+| **NBT-NS 비활성** | NIC의 "NetBIOS over TCP/IP 사용 안 함" 설정, DHCP 옵션 또는 레지스트리 `HKLM\SYSTEM\CurrentControlSet\Services\NetBT\Parameters\Interfaces\Tcpip_{GUID}\NetbiosOptions=2` 배포, 레거시 앱 영향 선검증 |
 | **mDNS 비활성 (Win10 1803+)** | 레지스트리 `HKLM\System\CurrentControlSet\Services\Dnscache\Parameters\EnableMDNS=0` |
 | **IPv6 RA/DHCPv6 제어** | 스위치 RA Guard, DHCPv6 Guard; 완전 비활성은 Microsoft 비권장 |
 | **Print Spooler 비활성 (서버)** | `Set-Service Spooler -StartupType Disabled; Stop-Service Spooler` (DC 기본 권장) |
@@ -419,7 +419,7 @@ GPO `Network security: Restrict NTLM: Audit ...`를 켜면 8001~8004가 채워�
 # Zeek: NTLM 인증에서 세션 암호화 플래그가 꺼진 경우 로그
 # (zeek-ntlm 패키지 기본 로그 ntlm.log 의 negotiate_flags 필드 활용)
 event ntlm_authenticate(c: connection, request: NTLM::AuthenticateRequest) {
-    if ( ! (request$ntlm$negotiate_flags & 0x20000000) )  # NEGOTIATE_SEAL off
+    if ( ! (request$ntlm$negotiate_flags & 0x00000020) )  # NEGOTIATE_SEAL off
         print fmt("NTLM w/o SEAL from %s to %s", c$id$orig_h, c$id$resp_h);
 }
 ```

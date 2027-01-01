@@ -238,7 +238,7 @@ curl -sG 'http://127.0.0.1:5100/' \
   --data-urlencode 'value=<img src=x onerror="document.body.dataset.mxss=&quot;executed&quot;">'
 ```
 
-브라우저에서 같은 URL을 열고 Console에 `document.body.dataset.mxss`를 입력합니다. `executed`가 나오면, 문자열 필터를 통과한 값이 두 번째 `innerHTML` 재파싱에서 실행 sink가 된 것입니다. 이 최소 예제는 **mutation/reparse 위험을 관찰**하는 것이며, 특정 sanitizer 제품의 우회 판정에는 제품 버전별 공식 회귀 테스트가 추가로 필요합니다.
+브라우저에서 같은 URL을 열고 Console에 `document.body.dataset.mxss`를 입력합니다. `executed`가 나오면, 문자열 필터를 통과한 값이 두 번째 `innerHTML` 재파싱에서 실행 sink가 된 것입니다. 다만 이 페이로드는 DOM이 변형되지 않아도 실행되므로 mXSS 자체를 재현한 것은 아닙니다. 이 최소 예제는 **재파싱 경로의 위험을 관찰**하는 것이며, 특정 sanitizer 제품의 우회 판정에는 제품 버전별 공식 회귀 테스트가 추가로 필요합니다.
 
 ### 진단 체크리스트와 오탐 구분
 
@@ -325,7 +325,7 @@ curl -sG 'http://127.0.0.1:5100/jsonp' \
 # 기대: alert({'ok': True})
 ```
 
-`base-uri` 실습은 `/csp?html=<base href="http://127.0.0.1:5100/">`를 열고 Network에서 상대 URL `scripts/app.js`의 최종 목적지를 확인합니다. 실제 공격 조건은 `<base>`를 공격자 출처로 돌릴 수 있고 그 출처가 CSP에도 허용되는 경우입니다.
+`base-uri` 실습은 `http://127.0.0.1:5100/csp?html=<base href="http://localhost:5100/">`를 열고 Network에서 상대 URL `scripts/app.js`의 최종 목적지를 확인합니다. 목적지가 `localhost`로 바뀌면 기준 URL이 덮어써진 것입니다. nonce가 맞는 스크립트는 URL이 허용 출처 목록에 없어도 로드되므로, 실제 공격 조건은 `base-uri`가 없어 `<base>`를 공격자 출처로 돌릴 수 있고 그 뒤에 nonce가 붙은 상대 경로 스크립트가 있는 경우입니다.
 
 **dangling markup 공식 랩**: [Lab: Reflected XSS protected by very strict CSP, with dangling markup attack](https://portswigger.net/web-security/cross-site-scripting/content-security-policy/lab-very-strict-csp-with-dangling-markup-attack). 공식 exploit server만 사용하고, 주입된 폼이 뒤따르는 CSRF 토큰을 자기 필드로 흡수해 전송하는지 Burp HTTP history로 확인합니다.
 
@@ -454,7 +454,7 @@ curl -s 'http://127.0.0.1:5101/events'
 
 ### 출처
 
-- [OWASP Web Security Testing Guide — Testing for Stored Cross Site Scripting](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/02-Testing_for_Stored_Cross_Site_Scripting)
+- [OWASP Web Security Testing Guide — Testing for Stored Cross Site Scripting](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/02-Testing_for_Stored_Cross_Site_Scripting/)
 - [PortSwigger — Cross-site scripting](https://portswigger.net/web-security/cross-site-scripting)
 
 ---

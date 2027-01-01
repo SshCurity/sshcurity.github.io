@@ -15,7 +15,7 @@ tags:
 > - **Three attack chains**: ① `iam:PassRole` + compute creation (EC2/Lambda, etc.), ② customer managed policy version manipulation (`CreatePolicyVersion`/`SetDefaultPolicyVersion`), ③ policy attachment and inline policy injection (`Attach*Policy`/`Put*Policy`).
 > - **Core defense**: Enforce **target Role ARN scoping + the `iam:PassedToService` condition** on `iam:PassRole`, and fully separate IAM-modifying verbs from general development and service roles.
 
-Where [[웹 취약점 진단 인프라편 — CI-CD와 클라우드 설정 노출|Web Vulnerability Assessment Infrastructure Edition — CI/CD and Cloud Configuration Exposure]] covered the **entry-level reconnaissance stage** of finding externally exposed configurations and secrets, this post picks up from the low-privilege AWS credentials secured that way and covers the **post-exploitation chain** for verifying whether you can move to a higher role. Privilege escalation doesn't hold just because an access key is valid — the chain only completes when policy evaluation conditions and actually controllable resources line up.
+Where [[Web Vulnerability Assessment Infrastructure Edition - Exposed CI-CD and Cloud Configuration|Web Vulnerability Assessment Infrastructure Edition — CI/CD and Cloud Configuration Exposure]] covered the **entry-level reconnaissance stage** of finding externally exposed configurations and secrets, this post picks up from the low-privilege AWS credentials secured that way and covers the **post-exploitation chain** for verifying whether you can move to a higher role. Privilege escalation doesn't hold just because an access key is valid — the chain only completes when policy evaluation conditions and actually controllable resources line up.
 
 ```mermaid
 flowchart TD

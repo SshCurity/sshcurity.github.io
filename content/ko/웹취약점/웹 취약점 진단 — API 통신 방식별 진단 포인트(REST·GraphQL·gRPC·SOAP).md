@@ -137,7 +137,7 @@ grpcurl -plaintext api.internal.example.com:50051 describe user.v1.UserService
 ```
 
 ### 체크 포인트
-- 외부 노출 gRPC 엔드포인트에서 **gRPC Server Reflection API**(`grpc.reflection.v1alpha.ServerReflection`)가 불필요하게 활성화되어 전체 메서드 구조를 노출하고 있지 않은가?
+- 외부 노출 gRPC 엔드포인트에서 **gRPC Server Reflection API**(`grpc.reflection.v1.ServerReflection`, 구버전 `v1alpha`)가 불필요하게 활성화되어 전체 메서드 구조를 노출하고 있지 않은가?
 - TLS 전송 암호화나 바이너리 포맷의 난독성에 의존하지 않고, **모든 Unary/Streaming RPC 메서드(특히 내부 마이크로서비스 간 호출 포함)마다 인증 메타데이터(JWT 등)와 객체·기능 단위 인가 검증**을 수행하는가?
 - 스트리밍(Client/Bidirectional Streaming) RPC에서 메시지 크기 상한과 연결 유지 시간, 유량 제한(Rate Limit)이 설정되어 있는가?
 - 참고: [gRPC Official Documentation — Authentication & Security](https://grpc.io/docs/guides/auth/), [gRPC Server Reflection Protocol](https://grpc.io/docs/guides/reflection/), [GitHub — fullstorydev/grpcurl](https://github.com/fullstorydev/grpcurl)
@@ -177,7 +177,7 @@ SOAPAction: "http://example.com/ws/GetPublicNotice"
 - 운영 환경에서 `?wsdl`, `?xsd` 조회가 비인가 외부 사용자에게 노출되어 내부 전용 오퍼레이션까지 드러나지 않는가?
 - SOAP/XML-RPC를 처리하는 XML 파서에서 **`DOCTYPE` 선언 및 외부 엔티티(External Entity, DTD) 처리가 원천 비활성화**되어 있는가?
 - 인가 검증 시 HTTP의 `SOAPAction` 헤더만 신뢰하지 않고, **실제 XML `<soap:Body>`에서 파싱된 최종 실행 오퍼레이션과 일치하는지** 검증하는가?
-- 참고: [W3C — Web Services Description Language (WSDL) 1.1](https://www.w3.org/TR/wsdl), [OWASP — XML External Entity (XXE) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html), [OWASP — Web Service Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Web_Service_Security_Cheat_Sheet.html)
+- 참고: [W3C — Web Services Description Language (WSDL) 1.1](https://www.w3.org/TR/2001/NOTE-wsdl-20010315), [OWASP — XML External Entity (XXE) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html), [OWASP — Web Service Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Web_Service_Security_Cheat_Sheet.html)
 
 ---
 
@@ -198,7 +198,7 @@ flowchart LR
    - `application/json`, `application/problem+json` → 주로 **REST** 또는 **GraphQL**
    - `application/graphql-response+json` → **GraphQL**
    - `application/grpc`, `application/grpc+proto`, `application/grpc-web+proto` → **gRPC** (`grpc-status`, `grpc-message` 트레일러/헤더 동반)
-   - `text/xml`, `application/soap+xml` (요청에 `SOAPAction` 헤더 포함) → **SOAP / XML-RPC**
+   - `text/xml`, `application/soap+xml` → **SOAP / XML-RPC** (SOAP 1.1은 요청의 `SOAPAction` 헤더, 1.2는 `Content-Type`의 `action` 파라미터 확인)
 2. **엔드포인트 경로(URL) 패턴 비교**:
    - `/api/v1/orders/123`, `/users/me`처럼 명사 계층 구조가 다양하게 나뉨 → **REST**
    - `/graphql`, `/api/graphql`, `/gql` 단일 경로로 거의 모든 `POST` 요청이 집중됨 → **GraphQL**

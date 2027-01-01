@@ -121,6 +121,10 @@ jobs:
           PROD_DEPLOY_KEY: ${{ secrets.PROD_DEPLOY_KEY }}
 ```
 
+> [!note] 2026년 GitHub 기본값 변경
+> `actions/checkout`은 v7부터, 그리고 2026년 7월 20일 백포트 이후의 `@v4` 같은 메이저 태그에서도 `pull_request_target`·`workflow_run`에서 fork PR 코드 체크아웃을 기본으로 거부합니다(`allow-unsafe-pr-checkout: true`로 해제). 2026년 12월 2일부터는 적용 대상 공개 저장소에서 `pull_request_target` 워크플로 자체가 이벤트 정책으로 허용하지 않으면 차단됩니다. 따라서 진단할 때는 checkout 버전(또는 고정한 SHA), 해제 옵션, 이벤트 정책을 함께 확인해야 합니다.
+> 참고: [GitHub Changelog — checkout 기본값 변경](https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/), [GitHub Changelog — pull_request_target 기본 차단](https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/), [GitHub Docs — pull_request_target 안전하게 쓰기](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+
 ### 체크 포인트
 - 워크플로 YAML이나 스크립트 안에 하드코딩된 토큰·키가 있는가?
 - `pull_request_target` 워크플로가 PR 헤드를 체크아웃한 뒤 그 코드를 빌드·테스트 실행 단계에서 돌리는가?

@@ -83,7 +83,7 @@ sequenceDiagram
 - exported Activity가 `getIntent().getExtras()`/`getData()` 값을 WebView 로드, 파일 I/O, 다른 Intent 재전달에 검증 없이 쓰는지 확인한다.
 - 입력값에 스킴/경로/도메인 화이트리스트 검증이 있는지 확인한다.
 - PoC 작성 시 암묵적 인텐트가 아니라 explicit Intent로 직접 호출해 진입되는지 테스트한다(`adb shell am start -n 패키지/컴포넌트 --es key value`).
-- 참고: [OWASP MASTG-TEST-0364 — Exported Activities Without Protection](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0364/), [OWASP MASTG-TEST-0373 — Accidentally Exported Activities](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0373/), [Android Developers — WebView unsafe file inclusion](https://developer.android.com/privacy-and-security/risks/webview-unsafe-file-inclusion)
+- 참고: [OWASP MASTG-TEST-0364 — Exported Activities Without Protection](https://mas.owasp.org/MASTG/tests/android/MASVS-PLATFORM/MASTG-TEST-0364/), [Android Developers — WebView unsafe file inclusion](https://developer.android.com/privacy-and-security/risks/webview-unsafe-file-inclusion)
 
 ---
 

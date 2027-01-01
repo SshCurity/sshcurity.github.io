@@ -105,7 +105,7 @@ protected void doPost(HttpServletRequest request, HttpServletResponse response) 
 일반적인 **MVC(Model·View·Controller: 데이터·화면·요청 제어 책임을 나누는 구조)**에서는 역할을 다음과 같이 분리합니다.
 
 - **Controller**: 입력을 받고 어떤 작업을 할지 결정합니다.
-- **Service**: 비밀번호 확인, 잠긴 계정 확인 같은 비즈니스 로그인 규칙을 실행합니다.
+- **Service**: 비밀번호 확인, 잠긴 계정 확인 같은 비즈니스 로직 규칙을 실행합니다.
 - **DAO(Data Access Object: 데이터베이스 접근을 맡는 객체)**: SQL을 실행해 사용자를 조회합니다.
 - **데이터베이스(DB)**: 저장된 사용자 정보를 찾아 결과를 돌려줍니다.
 

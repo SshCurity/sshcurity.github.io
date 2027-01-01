@@ -148,4 +148,4 @@ public class SafeProfileServlet extends HttpServlet {
 - [ ] Request·Session·Application Scope 중 목적에 맞는 **최소 범위**를 선택했는가?
 - [ ] 사용하는 플랫폼 버전에 맞춰 `jakarta.servlet`과 레거시 `javax.servlet` 네임스페이스를 정확히 구분했는가?
 - [ ] 다음 단계로 Java 코드가 만든 데이터가 어떻게 JSP 화면으로 바뀌는지 보려면 [[Java 웹 기초 3 — JSP·EL·JSTL과 MVC Model 1·2]] 글을 이어서 참고하세요.
-- 참고: [Jakarta Servlet Specification](https://jakarta.ee/specifications/pages/), [Apache Tomcat Class Loader How-To](https://tomcat.apache.org/tomcat-11.0-doc/class-loader-howto.html)
+- 참고: [Jakarta Servlet Specification](https://jakarta.ee/specifications/servlet/), [Apache Tomcat Class Loader How-To](https://tomcat.apache.org/tomcat-11.0-doc/class-loader-howto.html)
