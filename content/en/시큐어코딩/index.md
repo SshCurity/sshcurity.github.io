@@ -1,12 +1,11 @@
 ---
-title: "Secure Coding (translation pending)"
+title: "Secure Coding"
 ---
 
 > [!note] Translation status
-> This track is a structural placeholder for phase 2. None of the articles below have an English translation yet — each link below opens the Korean original.
+> All articles in this track are available in English.
 
-## Translation backlog
+## Published (English)
 
-- [ ] [[Java Properties 파일 AES 암호화 — ECB 모드의 함정]]
-- [ ] [[시큐어코딩 — Java·Spring·Node 인증·인가 화이트박스 리뷰와 Semgrep 커스텀 룰]]
-
+- [[Java Properties File AES Encryption - The ECB Mode Trap|Java Properties File AES Encryption — The ECB Mode Trap]]
+- [[Secure Coding - White-Box Review of Authentication and Authorization with Custom Semgrep Rules|Secure Coding — White-Box Review of Authentication and Authorization in Java, Spring, and Node, with Custom Semgrep Rules]]

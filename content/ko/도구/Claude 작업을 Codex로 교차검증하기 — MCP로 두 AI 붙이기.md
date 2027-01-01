@@ -49,7 +49,8 @@ flowchart LR
 
 ```bash
 npm i -g @openai/codex
-codex login --api-key "<OPENAI_API_KEY>"
+# OPENAI_API_KEY 환경 변수에 키를 넣은 뒤 실행 (표준 입력으로 전달)
+printenv OPENAI_API_KEY | codex login --with-api-key
 ```
 
 ### Step 2: Claude에 MCP 서버로 등록하기

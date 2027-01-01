@@ -1,9 +1,9 @@
 ---
-title: "Cloud & Infra Security (translation pending)"
+title: "Cloud & Infra Security"
 ---
 
 > [!note] Translation status
-> This track is almost fully translated. The articles under "Published (English)" are available in English; the remaining link in the translation backlog still opens the Korean original.
+> All articles in this track are available in English.
 
 ## Published (English)
 
@@ -13,7 +13,4 @@ title: "Cloud & Infra Security (translation pending)"
 - [[Cloud Infrastructure Assessment - Container and Kubernetes Escape|Cloud Infrastructure Assessment — Container and Kubernetes Escape]]
 - [[Cloud Infrastructure Assessment - IaC Security Scanning|Cloud Infrastructure Assessment — IaC Security Scanning (Terraform and Kubernetes Manifests)]]
 - [[Cloud Infrastructure — Anatomy of an Agentic AI Breach (K8s, Azure, AD, Entra ID, the ARTEX Case)|Cloud Infrastructure — A Hybrid-Cloud Breach Pattern Explained (K8s, Azure, AD, Entra ID, the ARTEX Case)]]
-
-## Translation backlog
-
-- [ ] [[클라우드 인프라 진단 — EKS RBAC·시크릿·NetworkPolicy 오구성과 MSA 서비스 간 인증]]
+- [[Cloud Infrastructure Assessment - EKS RBAC, Secrets and NetworkPolicy Misconfigurations|Cloud Infrastructure Assessment — EKS RBAC, Secrets, and NetworkPolicy Misconfigurations and MSA Service-to-Service Authentication]]
