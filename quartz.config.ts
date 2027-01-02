@@ -13,6 +13,8 @@ const config: QuartzConfig = {
     enableSPA: true,
     enablePopovers: true,
     analytics: null,
+    // Single source for the AdSense publisher ID (quartz/adsense.test.ts checks ads.txt against it).
+    adsense: { publisherId: "pub-9143955669489552" },
     locale: "ko-KR",
     baseUrl: "sshcurity.github.io",
     ignorePatterns: ["private", "templates", ".obsidian"],

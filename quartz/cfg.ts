@@ -65,6 +65,11 @@ export interface GlobalConfiguration {
   enablePopovers: boolean
   /** Analytics mode */
   analytics: Analytics
+  /** Google AdSense: loads the auto-ads script on every page. ads.txt must list the same ID */
+  adsense?: {
+    /** e.g. "pub-0000000000000000" */
+    publisherId: string
+  }
   /** Glob patterns to not search */
   ignorePatterns: string[]
   /** Whether to use created, modified, or published as the default type of date */

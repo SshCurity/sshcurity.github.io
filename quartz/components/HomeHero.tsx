@@ -100,6 +100,7 @@ const HomeHero: QuartzComponent = ({ fileData, allFiles, cfg }: QuartzComponentP
       s.startsWith("ko/") &&
       !s.endsWith("/index") &&
       s !== "ko/about" &&
+      s !== "ko/contact" &&
       s !== "ko/privacy-policy"
     )
   })
