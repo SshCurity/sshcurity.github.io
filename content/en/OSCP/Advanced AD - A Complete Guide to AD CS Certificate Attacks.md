@@ -19,7 +19,7 @@ tags:
 > - **Easy to miss**: `Enrollee Supplies Subject`, `Manager Approval=Off`, `Any Purpose EKU`, `EDITF_ATTRIBUTESUBJECTALTNAME2`, **Web Enrollment enabled + EPA not set**, and the **"weak mapping" compatibility modes of ESC9/ESC10**. These are easy to miss with hardening checks alone, so you need to survey everything with **certipy find --vulnerable**.
 > - **Root measures**: **input control on templates (turn off Enrollee Supplies Subject, Manager Approval, request signing) + hardening EDITF, Web Enrollment, and EPA + keeping KB5014754 strong mapping (`CertificateMappingMethods=0x18`; since the September 2025 update the KDC is fixed at Full Enforcement)**.
 
-The [[Advanced AD - Understanding and Defending Against Forced Authentication and Relay|Forced Authentication and Relay]] post briefly covered the "HTTP → AD CS Web Enrollment" path (ESC8). This post ties together **all of ESC1–ESC15**, including that ESC8, plus Shadow Credentials, PKINIT, and UnPAC-the-hash in one flow. For AD's basic authentication, see [[공격 체인 이전의 AD 아키텍처 기초 — Kerberos, NTLM, DACL·ACE, GPO·SYSVOL, 도메인 트러스트|AD Architecture Basics]].
+The [[Advanced AD - Understanding and Defending Against Forced Authentication and Relay|Forced Authentication and Relay]] post briefly covered the "HTTP → AD CS Web Enrollment" path (ESC8). This post ties together **all of ESC1–ESC15**, including that ESC8, plus Shadow Credentials, PKINIT, and UnPAC-the-hash in one flow. For AD's basic authentication, see [[AD Architecture Basics Before the Attack Chain - Kerberos, NTLM, DACL-ACE, GPO-SYSVOL and Domain Trusts|AD Architecture Basics]].
 
 All commands are generalized with placeholders (`<ca-host>`, `<ca-name>`, `<template>`), the example domain is `corp.local`, and IPs are `10.0.0.0/24`. **This PC cannot run an AD CS lab, so the tool options and syntax were verified against official READMEs and KBs, but the execution results themselves are unverified.** Reproduce them in the public labs in the "Lab environments" section below.
 
@@ -544,12 +544,12 @@ all issuance request IDs and CRL/revocation recommendations in the report**.
   UnPAC-the-hash → machine account NT hash → `secretsdump` DCSync. For details on the poisoning/coercion
   side, see [[Advanced AD - Understanding and Defending Against Forced Authentication and Relay|Advanced AD — Understanding and Defending Against Forced Authentication and Relay]].
 - **Re-entering the Kerberos chain**: After impersonating a user with Shadow Credentials,
-  re-entering through the S4U2Self/S4U2Proxy step of the [[AD 환경 Kerberos 체인 공격 — 위임 남용과 토큰 가장으로 DC 장악|Kerberos delegation chain]]
+  re-entering through the S4U2Self/S4U2Proxy step of the [[AD Kerberos Chain Attacks - Taking Over the DC via Delegation Abuse and Token Impersonation|Kerberos delegation chain]]
   creates a three-stage linkage of **certificate → ticket → delegation**.
 - **Persistence**: A valid certificate issued by the attacker remains until the CA rolls over. In particular,
   **machine account certificates** are not erased by a password reset, so detection and response require
   **certificate revocation (CRL) and NTAuth store cleanup**. For deeper attacker persistence techniques,
-  see the AdminSDHolder section of [[공격 체인 이전의 AD 아키텍처 기초 — Kerberos, NTLM, DACL·ACE, GPO·SYSVOL, 도메인 트러스트|AD Architecture Basics]].
+  see the AdminSDHolder section of [[AD Architecture Basics Before the Attack Chain - Kerberos, NTLM, DACL-ACE, GPO-SYSVOL and Domain Trusts|AD Architecture Basics]].
 - **Forest boundary**: If there is a cross-domain Enterprise CA within the same Forest, the impact of ESC1–15
   spreads across the entire Forest. The principle that **the security boundary is the Forest** is maintained as-is in PKI too.
 

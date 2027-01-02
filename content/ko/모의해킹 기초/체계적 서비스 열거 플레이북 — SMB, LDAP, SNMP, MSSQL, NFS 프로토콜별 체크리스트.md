@@ -65,7 +65,7 @@ flowchart LR
 - 각 프로토콜의 **1차 확인 타임박스와 시간 연장 조건**을 미리 정했는가?
 - 가설마다 관찰 결과와 **확인·기각·미확인 판정**을 명확히 남겼는가?
 - 연결 실패나 접근 거부를 무조건 "취약하지 않음"으로 과대 해석하지 않고 **당시 테스트 조건(무인증 등)과 함께 기록**했는가?
-- 참고: [Nmap — NSE Documentation](https://nmap.org/book/nse.html), [HackTricks — Network Services Pentesting](https://book.hacktricks.xyz/network-services-pentesting)
+- 참고: [Nmap — NSE Documentation](https://nmap.org/book/nse.html), [HackTricks — Pentesting Services](https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-methodology.html#5--pentesting-services)
 
 ---
 

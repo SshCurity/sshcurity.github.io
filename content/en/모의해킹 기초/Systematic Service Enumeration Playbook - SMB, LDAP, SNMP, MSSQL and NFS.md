@@ -65,7 +65,7 @@ flowchart LR
 - Did you decide in advance the **first-pass check timebox and time-extension conditions** for each protocol?
 - For each hypothesis, did you clearly record the observation and the **confirmed/rejected/unverified judgment**?
 - Did you avoid unconditionally over-interpreting connection failures or access denials as "not vulnerable," and **record them together with the test conditions at the time (e.g., no authentication)**?
-- References: [Nmap — NSE Documentation](https://nmap.org/book/nse.html), [HackTricks — Network Services Pentesting](https://book.hacktricks.xyz/network-services-pentesting)
+- References: [Nmap — NSE Documentation](https://nmap.org/book/nse.html), [HackTricks — Pentesting Services](https://hacktricks.wiki/en/generic-methodologies-and-resources/pentesting-methodology.html#5--pentesting-services)
 
 ---
 
