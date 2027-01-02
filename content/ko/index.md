@@ -206,6 +206,7 @@ flowchart LR
   - [[PortSwigger Web LLM Attacks 랩 실습 — 과도한 권한부터 인다이렉트 인젝션까지]]
   - [[LLM 서비스와 클라우드 공격 경로 — 실무 진단 체크리스트]]
   - [[LLM·AI 서비스 CVE와 공개 PoC 카탈로그]]
+  - [[Mac Studio 64GB 로컬 LLM 구축기 — oMLX 보안 하드닝부터 모델 실측·에이전트·RAG 자동 학습까지|Mac Studio 64GB 로컬 LLM 구축기]]
 - **Step 3. 종합 학습 로드맵**
   - [[보안 진단 학습 자료실]]
 
