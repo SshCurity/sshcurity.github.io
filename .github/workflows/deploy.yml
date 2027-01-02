@@ -26,24 +26,18 @@ jobs:
           node-version: 22
       - name: Install Dependencies
         run: npm ci
+      # The LocalTools emitter copies these two pages into public/ during the Quartz
+      # build and adds the AdSense script, so they must be generated first.
+      - name: Build security-issues page from source
+        run: node "보안이슈/build.mjs"
+      - name: Build CVE-PoC page from source
+        run: node "CVE-PoC/build.mjs"
       - name: Build Quartz
         run: npx quartz build
       - name: Copy robots.txt
         run: cp robots.txt public/robots.txt
       - name: Copy ads.txt
         run: cp ads.txt public/ads.txt
-      - name: Build security-issues page from source
-        run: node "보안이슈/build.mjs"
-      - name: Copy security-issues static page
-        run: |
-          mkdir -p public/security-issues
-          cp "보안이슈/index.html" "보안이슈"/data-*.js public/security-issues/
-      - name: Build CVE-PoC page from source
-        run: node "CVE-PoC/build.mjs"
-      - name: Copy CVE-PoC static page
-        run: |
-          mkdir -p public/CVE-PoC
-          cp "CVE-PoC/index.html" CVE-PoC/data-*.js public/CVE-PoC/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

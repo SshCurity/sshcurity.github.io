@@ -6,14 +6,15 @@ const explorerSortFn = learningOrderSort
 
 const isHomePage = (slug: string) => slug === "index" || slug === "ko/index" || slug === "en/index"
 
-// Only real Korean articles: drop index/listing pages, privacy policy, and about page.
+// Only real Korean articles: drop index/listing pages, privacy policy, about and contact pages.
 const isRealKoArticle = (page: { slug?: string }) => {
   const slug = page.slug ?? ""
   return (
     slug.startsWith("ko/") &&
     !slug.endsWith("/index") &&
     slug !== "ko/privacy-policy" &&
-    slug !== "ko/about"
+    slug !== "ko/about" &&
+    slug !== "ko/contact"
   )
 }
 

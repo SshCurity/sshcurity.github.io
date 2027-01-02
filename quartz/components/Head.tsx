@@ -4,6 +4,7 @@ import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/re
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
+import { adsenseScriptSrc } from "../util/adsense"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
 import { currentLang, pageLocale, resolveAlternateSlug } from "../util/i18nRouting"
 export default (() => {
@@ -23,6 +24,8 @@ export default (() => {
       unescapeHTML(fileData.description?.trim() ?? i18n(locale).propertyDefaults.description)
 
     const { css, js, additionalHead } = externalResources
+
+    const adsenseSrc = adsenseScriptSrc(cfg)
 
     const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
     const path = url.pathname as FullSlug
@@ -60,6 +63,7 @@ export default (() => {
       <head>
         <title>{title}</title>
         <meta charSet="utf-8" />
+        {adsenseSrc && <script async src={adsenseSrc} crossOrigin="anonymous"></script>}
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
