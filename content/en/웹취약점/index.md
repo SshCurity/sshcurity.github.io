@@ -1,9 +1,9 @@
 ---
-title: "Web Vulnerabilities (translation in progress)"
+title: "Web Vulnerabilities"
 ---
 
 > [!note] Translation status
-> This track is partially translated. The articles under "Published (English)" are available in English; the links in the translation backlog still open the Korean original.
+> All articles in this track are available in English.
 
 ## Published (English)
 
@@ -35,12 +35,9 @@ title: "Web Vulnerabilities (translation in progress)"
 - [[Web Vulnerability Assessment Authentication Edition - From Account Lockout Bypass to Session Hijacking|Web Vulnerability Assessment Authentication Edition — From Account Lockout Bypass to Session Hijacking]]
 - [[Web Vulnerability Assessment Infrastructure Edition - Exposed CI-CD and Cloud Configuration|Web Vulnerability Assessment Infrastructure Edition — Exposed CI/CD and Cloud Configuration]]
 - [[Web Vulnerability Assessment Recon Edition - Attack Surface Mapping and Header-Based Access Control Bypass|Web Vulnerability Assessment Recon Edition — Attack Surface Mapping and Header-Based Access Control Bypass]]
-
-## Translation backlog
-
-- [ ] [[웹 취약점 진단 SQLi편 — OOB·Second-Order·Blind까지 끝내기]]
-- [ ] [[웹 취약점 진단 경로 조작·파일 포함편 — 정규화 우회에서 LFI·RFI까지]]
-- [ ] [[웹 취약점 진단 심화 2 — 브라우저·데이터·변환기 경계 파고들기]]
-- [ ] [[웹 취약점 진단 심화 — 실무에서 보는 기법들]]
-- [ ] [[웹 취약점 진단 파일 업로드편 — 검증 경계에서 웹셸 실행까지]]
-- [ ] [[웹 취약점 킬체인 — 심화편 취약점을 이어 내부망·클라우드까지]]
+- [[Web Vulnerability Assessment SQL Injection Edition - Finishing OOB, Second-Order, and Blind|Web Vulnerability Assessment SQL Injection Edition — Finishing OOB, Second-Order, and Blind]]
+- [[Web Vulnerability Assessment File Upload Edition - From Validation Boundaries to Web Shell Execution|Web Vulnerability Assessment File Upload Edition — From Validation Boundaries to Web Shell Execution]]
+- [[Web Vulnerability Assessment Path Traversal and File Inclusion Edition - From Normalization Bypass to LFI and RFI|Web Vulnerability Assessment Path Traversal and File Inclusion Edition — From Normalization Bypass to LFI and RFI]]
+- [[Web Vulnerability Assessment Advanced - Techniques Seen in Practice|Web Vulnerability Assessment Advanced — Techniques Seen in Practice]]
+- [[Web Vulnerability Assessment Advanced 2 - Digging into Browser, Data, and Converter Boundaries|Web Vulnerability Assessment Advanced 2 — Digging into Browser, Data, and Converter Boundaries]]
+- [[Web Vulnerability Kill Chain - Chaining the Advanced Vulnerabilities into the Internal Network and Cloud|Web Vulnerability Kill Chain — Chaining the Advanced Vulnerabilities into the Internal Network and Cloud]]
